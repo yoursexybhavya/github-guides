@@ -12,6 +12,44 @@ MIRROR_DIR = os.environ.get("PDF_MIRROR_DIR")
 
 COVER_IMG = "../assets/student_cover_white.png"
 FLOW_IMG = "../assets/verification_flow_white.png"
+ROADMAP_IMG = "../assets/student_roadmap_white.png"
+
+SPECIAL_SLUGS = {
+    "Microsoft Azure (13-17)": "microsoft_azure_for_ages_13_17",
+}
+
+
+def partner_slug(name: str) -> str:
+    if name in SPECIAL_SLUGS:
+        return SPECIAL_SLUGS[name]
+    norm = name.replace("é", "e").lower()
+    return re.sub(r"[^a-z0-9]+", "_", norm).strip("_")
+
+
+def logo_src(filename: str) -> str:
+    p = ASSETS / "logos" / filename
+    if not p.exists():
+        raise FileNotFoundError(f"Missing logo asset: {p}")
+    return f"../assets/logos/{filename}"
+
+
+def partner_src(name: str) -> str:
+    return logo_src(f"partner_{partner_slug(name)}.png")
+
+
+def logo_row(files_and_widths: list[tuple[str, int]], h: int = 13) -> str:
+    imgs = []
+    for fname, max_w in files_and_widths:
+        imgs.append(
+            f'<img src="{logo_src(fname)}" alt="{fname}" '
+            f'style="height:{h}px; max-width:{max_w}px; width:auto; object-fit:contain; display:block;" />'
+        )
+    return '<div class="logo-row">' + "".join(imgs) + "</div>"
+
+
+def p_badge_cell(title: str, logos: list[tuple[str, int]], h: int = 12) -> str:
+    return f'<div class="p-cell"><div><strong>{title}</strong></div>{logo_row(logos, h=h)}</div>'
+
 
 # Verified live 83 partners extracted from https://education.github.com/pack (Dec 29, 2026)
 ALL_83_PARTNERS = sorted([
@@ -33,11 +71,44 @@ ALL_83_PARTNERS = sorted([
 checklist_cols = [[], [], []]
 per_col = (len(ALL_83_PARTNERS) + 2) // 3
 for idx, name in enumerate(ALL_83_PARTNERS):
-    checklist_cols[idx // per_col].append(f"<li><span class='chk'>&#9744;</span> {idx + 1}. {name}</li>")
+    src = partner_src(name)
+    checklist_cols[idx // per_col].append(
+        f'<li><span class="chk">&#9744;</span>'
+        f'<span class="chk-ic"><img src="{src}" alt="{name}" /></span>'
+        f'<span class="chk-lbl">{idx + 1}. {name}</span></li>'
+    )
 
 CHECKLIST_HTML = (
-    "<div class='cols-3' style='gap:10px; font-size:8.35pt; line-height:1.38;'>"
+    "<div class='cols-3' style='gap:9px; font-size:7.9pt; line-height:1.25;'>"
     + "".join(f"<ul class='chk-list'>{''.join(col)}</ul>" for col in checklist_cols)
+    + "</div>"
+)
+
+COVER_WALL_LOGOS = [
+    ("partner_github.png", "GitHub", 48),
+    ("partner_github_copilot.png", "Copilot", 20),
+    ("partner_microsoft_azure.png", "Azure", 54),
+    ("partner_jetbrains.png", "JetBrains", 54),
+    ("partner_visual_studio_code.png", "VS Code", 20),
+    ("partner_heroku.png", "Heroku", 46),
+    ("partner_mongodb.png", "MongoDB", 54),
+    ("partner_appwrite.png", "Appwrite", 54),
+    ("partner_namecheap.png", "Namecheap", 54),
+    ("partner_name_com.png", "Name.com", 20),
+    ("partner_datadog.png", "Datadog", 48),
+    ("partner_sentry.png", "Sentry", 48),
+    ("partner_stripe.png", "Stripe", 40),
+    ("partner_notion.png", "Notion", 20),
+    ("partner_datacamp.png", "DataCamp", 52),
+    ("partner_1password.png", "1Password", 56),
+]
+
+COVER_WALL_HTML = (
+    '<div class="logo-wall">'
+    + "".join(
+        f'<div class="wall-tile"><img src="{logo_src(f)}" alt="{alt}" style="max-width:{mw}px;" /></div>'
+        for f, alt, mw in COVER_WALL_LOGOS
+    )
     + "</div>"
 )
 
@@ -328,13 +399,99 @@ HTML = f"""<!DOCTYPE html>
     margin: 0;
   }}
   ul.chk-list li {{
-    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 1.5px;
     border-bottom: 0.6px dotted var(--rule);
     padding-bottom: 1.5px;
   }}
   .chk {{
     color: var(--subtle);
-    font-size: 8.8pt;
+    font-size: 8.4pt;
+    flex-shrink: 0;
+  }}
+  .chk-ic {{
+    width: 24px;
+    height: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }}
+  .chk-ic img {{
+    max-width: 24px;
+    max-height: 11px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }}
+  .chk-lbl {{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }}
+
+  /* Cover Wall & Table Partner Logos */
+  .logo-wall {{
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    margin: 4px 0 8px 0;
+  }}
+  .wall-tile {{
+    border: 0.75px solid var(--rule);
+    border-radius: 4px;
+    background: #FFFFFF;
+    height: 22px;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }}
+  .wall-tile img {{
+    max-height: 14px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }}
+  .p-cell {{
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+  }}
+  .logo-row {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }}
+  .sub-flex {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--rule);
+  }}
+  .sub-flex h3.sub {{
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
+  }}
+  .card-head-flex {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }}
+  table.dense th, table.dense td {{
+    padding: 3.1px 5px;
+    font-size: 8.45pt;
+    line-height: 1.29;
   }}
 </style>
 </head>
@@ -353,8 +510,10 @@ HTML = f"""<!DOCTYPE html>
     A print-ready reference to qualifying for GitHub Education, activating free GitHub Pro and Copilot Student, claiming all 83 live partner tools from education.github.com/pack, earning certifications, and joining Campus Experts.
   </p>
 
-  <div class="illus" style="margin: 4px 0 8px 0;">
-    <img src="{COVER_IMG}" alt="Isometric diagram of student developer toolkit" style="max-height: 108mm; width: auto;" />
+  {COVER_WALL_HTML}
+
+  <div class="illus" style="margin: 2px 0 6px 0;">
+    <img src="{COVER_IMG}" alt="Isometric diagram of student developer toolkit" style="max-height: 92mm; width: auto;" />
   </div>
 
   <div style="margin-top:auto;">
@@ -401,63 +560,69 @@ HTML = f"""<!DOCTYPE html>
     Once your GitHub Education application is approved at <a href="https://github.com/settings/education/benefits">github.com/settings/education/benefits</a>, native platform upgrades attach automatically without entering a credit card.
   </p>
 
-  <table>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Benefit</th>
-        <th style="width:36%;">Exact Student Allocation</th>
+        <th style="width:25%;">Benefit</th>
+        <th style="width:35%;">Exact Student Allocation</th>
         <th style="width:40%;">Where You Use It</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>GitHub Pro</strong></td>
+        <td>{p_badge_cell("GitHub Pro", [("extra_icon_github.png", 16), ("partner_github.png", 40)], h=12)}</td>
         <td>Free while enrolled (highlights badge + unlimited public/private repos).</td>
         <td>Protected branches, <code>CODEOWNERS</code>, required reviewers, draft PRs, wiki on private repos, and repository insights.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Copilot Student</strong></td>
+        <td>{p_badge_cell("GitHub Copilot Student", [("partner_github_copilot.png", 20), ("extra_github_copilot_glow.png", 18)], h=13)}</td>
         <td>Unlimited inline completions &amp; next-edit suggestions + monthly GitHub AI Credits + limited chat/agent (auto model selection).</td>
         <td>Activate at <a href="https://github.com/settings/copilot">github.com/settings/copilot</a> inside VS Code, JetBrains IDEs, Neovim, or GitHub CLI.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Codespaces</strong></td>
+        <td>{p_badge_cell("GitHub Codespaces", [("partner_github_codespaces.png", 20), ("extra_icon_codespaces.png", 18)], h=13)}</td>
         <td><strong>180 core-hours/month</strong> plus <strong>20 GB storage/month</strong> at Pro limits.</td>
         <td>Launch full cloud Linux devcontainers in a browser when working from low-RAM laptops or lab PCs.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Actions</strong></td>
+        <td>{p_badge_cell("GitHub Actions", [("extra_github_actions.png", 18)], h=13)}</td>
         <td><strong>3,000 CI/CD minutes/month</strong> plus <strong>2 GB</strong> GitHub Packages storage.</td>
         <td>Run automated unit tests, linters, Docker builds, and releases across private coursework repos.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Pages</strong></td>
+        <td>{p_badge_cell("GitHub Pages", [("partner_github_pages.png", 18)], h=14)}</td>
         <td>1 personal/org site (<code>user.github.io</code>) + unlimited project sites.</td>
         <td>Host static portfolios, project documentation, and class demos with HTTPS on custom student domains.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Desktop &amp; CLI</strong></td>
+        <td>{p_badge_cell("GitHub Desktop &amp; CLI", [("partner_github_desktop.png", 18), ("extra_github_cli.png", 18)], h=13)}</td>
         <td>Free official GUI (<a href="https://desktop.github.com/">desktop.github.com</a>) &amp; CLI (<a href="https://cli.github.com/">cli.github.com</a>).</td>
         <td>Manage forks, PRs, Actions logs, and releases cleanly from desktop or terminal.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">GitHub Education Experiences (Curated Multi-Tool Starter Bundles)</h3>
-  <p style="font-size:9.3pt;">Inside <a href="https://education.github.com/pack">education.github.com/pack</a>, GitHub pairs relevant Pack offers together with guided primers:</p>
+  <h3 class="sub" style="margin-top:6px;">GitHub Education Experiences (Curated Multi-Tool Starter Bundles)</h3>
+  <p style="font-size:9.1pt; margin-bottom:5px;">Inside <a href="https://education.github.com/pack">education.github.com/pack</a>, GitHub pairs relevant Pack offers together with guided primers:</p>
   <div class="cols-2">
-    <div class="card">
-      <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">Foundational Coding &amp; Workflow Bundles</div>
-      <ul style="font-size:8.9pt; margin-bottom:0;">
+    <div class="card" style="padding:7px 9px;">
+      <div class="card-head-flex">
+        <span style="font-weight:700; color:var(--ink);">Foundational Coding &amp; Workflow Bundles</span>
+        {logo_row([("extra_icon_vscode.png", 14), ("extra_icon_opensource.png", 14)], h=12)}
+      </div>
+      <ul style="font-size:8.7pt; margin-bottom:0;">
         <li><strong>Intro to Copilot:</strong> GitHub Copilot Student + Codespaces + VS Code templates.</li>
         <li><strong>Intro to GitHub Flow:</strong> Branching, commits, and Pull Requests using <code>/experiences/intro_to_github</code>.</li>
         <li><strong>LaunchPad Profile README:</strong> Portfolio layout and custom profile repository templates.</li>
         <li><strong>Intro to Open Source:</strong> Issue discovery, repository vocabulary, and contributor pathways.</li>
       </ul>
     </div>
-    <div class="card">
-      <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">Specialization &amp; Career Tracks</div>
-      <ul style="font-size:8.9pt; margin-bottom:0;">
+    <div class="card" style="padding:7px 9px;">
+      <div class="card-head-flex">
+        <span style="font-weight:700; color:var(--ink);">Specialization &amp; Career Tracks</span>
+        {logo_row([("extra_github_foundations_badge.png", 16), ("extra_icon_datacamp.png", 14)], h=13)}
+      </div>
+      <ul style="font-size:8.7pt; margin-bottom:0;">
         <li><strong>GitHub Foundations Certification:</strong> DataCamp prep track + Azure + exam voucher guides.</li>
         <li><strong>ML &amp; Data Science / Intro to Web Dev / Mobile App Dev:</strong> Language-specific Pack activation kits.</li>
         <li><strong>AI Prompt Engineering &amp; Tech Writing:</strong> Documentation and prompt structuring workflows.</li>
@@ -499,7 +664,10 @@ HTML = f"""<!DOCTYPE html>
     <div><strong style="color:var(--accent);">4. Pack Access</strong><br/>Activate Pro, Copilot Student &amp; all 83 live partner tools.</div>
   </div>
 
-  <h3 class="sub" style="margin-top:2px;">Official Eligibility Criteria</h3>
+  <div class="sub-flex" style="margin-top:2px;">
+    <h3 class="sub">Official Eligibility Criteria</h3>
+    {logo_row([("extra_icon_github.png", 16), ("partner_github.png", 38)], h=12)}
+  </div>
   <ul style="font-size:9.3pt;">
     <li><strong>Age &amp; Enrollment:</strong> Aged <strong>13+</strong> and currently enrolled in a degree- or diploma-granting institution (high school, college, university, or accredited homeschool).</li>
     <li><strong>Personal Account &amp; Security:</strong> Owned personal GitHub account protected with two-factor authentication (<code>github.com/settings/security</code>).</li>
@@ -559,108 +727,108 @@ HTML = f"""<!DOCTYPE html>
   </p>
 
   <h3 class="sub" style="margin-top:2px;">Domains &amp; SSL Certificates (3 Offers)</h3>
-  <table>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:20%;">Partner</th>
-        <th style="width:46%;">Verified Student Benefit</th>
+        <th style="width:22%;">Partner</th>
+        <th style="width:44%;">Verified Student Benefit</th>
         <th style="width:34%;">Support &amp; Notes</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Name.com</strong></td>
+        <td>{p_badge_cell("Name.com", [("partner_name_com.png", 18)], h=13)}</td>
         <td>Free domain for 1 year from 25+ extensions (<code>.live</code>, <code>.studio</code>, <code>.software</code>, <code>.app</code>, <code>.dev</code>, and more).</td>
         <td><a href="https://www.name.com/support-ticket">name.com/support-ticket</a><br/>Use a unique account email/address to avoid duplicate blocks.</td>
       </tr>
       <tr>
-        <td><strong>Namecheap</strong></td>
+        <td>{p_badge_cell("Namecheap", [("partner_namecheap.png", 54)], h=12)}</td>
         <td>1 year domain registration on <code>.me</code> TLD plus 1 free SSL certificate for 1 year.</td>
         <td><a href="https://www.namecheap.com/support.aspx">namecheap.com/support.aspx</a><br/>Connect cleanly to GitHub Pages via A/CNAME DNS records.</td>
       </tr>
       <tr>
-        <td><strong>.TECH</strong></td>
+        <td>{p_badge_cell(".TECH", [("partner_tech.png", 26)], h=13)}</td>
         <td>One standard <code>.TECH</code> domain registration free for 1 year.</td>
         <td><code>techsquad@get.tech</code></td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Cloud Compute, Emulators &amp; Deployment Platforms (6 Offers)</h3>
-  <table>
+  <h3 class="sub" style="margin-top:5px;">Cloud Compute, Emulators &amp; Deployment Platforms (6 Offers)</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Partner</th>
-        <th style="width:48%;">Verified Student Benefit</th>
+        <th style="width:25%;">Partner</th>
+        <th style="width:47%;">Verified Student Benefit</th>
         <th style="width:28%;">Support / Eligibility</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Microsoft Azure (18+)</strong></td>
+        <td>{p_badge_cell("Microsoft Azure (18+)", [("partner_microsoft_azure.png", 56)], h=11)}</td>
         <td><strong>$100</strong> in Azure credit plus free access to <strong>25+</strong> Azure cloud services (no credit card required).</td>
         <td><a href="https://azure.microsoft.com/en-us/support/options/">azure.microsoft.com/support</a><br/>Ages 18+ with university verification.</td>
       </tr>
       <tr>
-        <td><strong>Microsoft Azure (13 to 17)</strong></td>
+        <td>{p_badge_cell("Microsoft Azure (13 to 17)", [("partner_microsoft_azure_for_ages_13_17.png", 56)], h=11)}</td>
         <td>Free access to Azure App Services, Functions, Notification Hubs, MySQL in-app, Application Insights, Azure DevOps.</td>
         <td>Designed specifically for secondary / high-school learners aged 13 to 17.</td>
       </tr>
       <tr>
-        <td><strong>VS Dev Essentials</strong></td>
+        <td>{p_badge_cell("VS Dev Essentials", [("partner_microsoft_visual_studio_dev_essentials.png", 52)], h=12)}</td>
         <td>Visual Studio Community, Pluralsight training, and 1 free year of Azure services (includes $200 1st-month credit).</td>
         <td>Bundled via Microsoft account link inside the Pack portal.</td>
       </tr>
       <tr>
-        <td><strong>Heroku</strong></td>
+        <td>{p_badge_cell("Heroku", [("partner_heroku.png", 44)], h=12)}</td>
         <td><strong>$13 USD/month</strong> platform credit for <strong>24 months</strong> ($312 total value) to deploy web backends and workers.</td>
         <td><a href="https://help.heroku.com">help.heroku.com</a></td>
       </tr>
       <tr>
-        <td><strong>Appwrite</strong></td>
+        <td>{p_badge_cell("Appwrite", [("partner_appwrite.png", 54)], h=11)}</td>
         <td>Free Education plan (equivalent to Pro limits across 2 projects, $40/mo value) for <strong>6 months</strong>.</td>
         <td>Managed Auth, Databases, Storage &amp; Functions backend.</td>
       </tr>
       <tr>
-        <td><strong>LocalStack</strong></td>
+        <td>{p_badge_cell("LocalStack", [("partner_localstack.png", 52)], h=12)}</td>
         <td>Free license to LocalStack's AWS cloud emulator for local integration testing without cloud bills.</td>
         <td>Emulates S3, Lambda, DynamoDB, SQS &amp; IAM offline.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Databases, Data Science &amp; Backend Infrastructure (7 Offers)</h3>
-  <table>
+  <h3 class="sub" style="margin-top:5px;">Databases, Data Science &amp; Backend Infrastructure (7 Offers)</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:20%;">Partner</th>
-        <th style="width:52%;">Verified Student Benefit</th>
-        <th style="width:28%;">Category / Details</th>
+        <th style="width:23%;">Partner</th>
+        <th style="width:50%;">Verified Student Benefit</th>
+        <th style="width:27%;">Category / Details</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>MongoDB</strong></td>
+        <td>{p_badge_cell("MongoDB", [("partner_mongodb.png", 52)], h=12)}</td>
         <td><strong>$50</strong> MongoDB Atlas Credits + MongoDB Compass + MongoDB University &amp; free certification ($150 value).</td>
         <td>NoSQL cloud cluster + recognized database credential.</td>
       </tr>
       <tr>
-        <td><strong>Camber</strong></td>
+        <td>{p_badge_cell("Camber", [("partner_camber.png", 52)], h=11)}</td>
         <td>Free Student plan while enrolled: scientific/data coding agent with <strong>40 compute hrs/mo</strong>, 50 GB storage, 50 messages/mo (connects Postgres, Trino, S3; MCP support).</td>
         <td>Cloud compute continues long data jobs after laptop sleep.</td>
       </tr>
       <tr>
-        <td><strong>Deepnote</strong></td>
+        <td>{p_badge_cell("Deepnote", [("partner_deepnote.png", 52)], h=11)}</td>
         <td>Free Team plan while enrolled: unlimited projects/members, 30-day history, 5 GB RAM / 2 vCPU notebooks, BigQuery/Snowflake connectors.</td>
         <td>Collaborative Jupyter &amp; SQL analytics workspace.</td>
       </tr>
       <tr>
-        <td><strong>SQLGate / PopSQL</strong></td>
+        <td>{p_badge_cell("SQLGate &amp; PopSQL", [("partner_sqlgate.png", 44), ("partner_popsql.png", 40)], h=10)}</td>
         <td><strong>SQLGate:</strong> Standard Subscription for 1 yr. &nbsp; <strong>PopSQL:</strong> Free Premium collaborative SQL editor while enrolled.</td>
         <td>Database querying &amp; visualization tools.</td>
       </tr>
       <tr>
-        <td><strong>CARTO / Zyte</strong></td>
+        <td>{p_badge_cell("CARTO &amp; Zyte", [("partner_carto.png", 36), ("partner_zyte.png", 30)], h=11)}</td>
         <td><strong>CARTO:</strong> Upgraded spatial storage &amp; Location Services Credits (2 yrs). &nbsp; <strong>Zyte:</strong> 1 Free Forever Scrapy Cloud Unit (120-day retention).</td>
         <td>Geospatial analysis &amp; scalable web scraping jobs.</td>
       </tr>
@@ -686,107 +854,107 @@ HTML = f"""<!DOCTYPE html>
   </p>
 
   <h3 class="sub" style="margin-top:2px;">IDEs, Code Editors &amp; Git GUI Clients</h3>
-  <table>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Partner</th>
-        <th style="width:50%;">Verified Student Benefit</th>
+        <th style="width:25%;">Partner</th>
+        <th style="width:49%;">Verified Student Benefit</th>
         <th style="width:26%;">Support / Scope</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>JetBrains All Products</strong></td>
+        <td>{p_badge_cell("JetBrains All Products", [("partner_jetbrains.png", 54)], h=11)}</td>
         <td>Free full educational subscription to IntelliJ IDEA Ultimate, PyCharm Pro, WebStorm, CLion, GoLand, Rider, DataGrip, and PhpStorm (renewed annually).</td>
         <td><a href="https://intellij-support.jetbrains.com/hc/en-us">intellij-support.jetbrains.com</a></td>
       </tr>
       <tr>
-        <td><strong>Visual Studio Code</strong></td>
+        <td>{p_badge_cell("Visual Studio Code", [("partner_visual_studio_code.png", 18), ("extra_icon_vscode.png", 16)], h=12)}</td>
         <td>Official Coding Packs pre-configured for Java, Python, and .NET setup.</td>
         <td>Instant setup bundles for coursework.</td>
       </tr>
       <tr>
-        <td><strong>GitKraken &amp; GitLens</strong></td>
+        <td>{p_badge_cell("GitKraken &amp; GitLens", [("partner_gitkraken.png", 56), ("partner_gitlens.png", 44)], h=10)}</td>
         <td>GitKraken Student Plan: <strong>6 months free</strong>, then up to <strong>80% off</strong> Pro while enrolled (applies to desktop client &amp; GitLens VS Code extension).</td>
         <td>Visual commit graph, rebase UI &amp; blame lenses.</td>
       </tr>
       <tr>
-        <td><strong>Tower / WorkingCopy</strong></td>
+        <td>{p_badge_cell("Tower &amp; WorkingCopy", [("partner_tower.png", 40), ("partner_workingcopy.png", 42)], h=11)}</td>
         <td><strong>Tower (Mac/Win):</strong> 6 mo Pro free, then 70% off up to 4 yrs. &nbsp; <strong>WorkingCopy (iOS):</strong> All Pro Git features free while enrolled.</td>
         <td>Desktop &amp; iPad/iPhone native Git repositories.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Cross-Browser Testing, API Proxies, CI &amp; Static Analysis</h3>
-  <table>
+  <h3 class="sub" style="margin-top:5px;">Cross-Browser Testing, API Proxies, CI &amp; Static Analysis</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:22%;">Partner</th>
-        <th style="width:50%;">Verified Student Benefit</th>
-        <th style="width:28%;">Use Case</th>
+        <th style="width:25%;">Partner</th>
+        <th style="width:48%;">Verified Student Benefit</th>
+        <th style="width:27%;">Use Case</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>BrowserStack</strong></td>
+        <td>{p_badge_cell("BrowserStack", [("partner_browserstack.png", 54)], h=12)}</td>
         <td>Free Automate Mobile Plan (1 parallel, 1 user) for <strong>1 year</strong>.</td>
         <td>Test apps on real iOS &amp; Android devices.</td>
       </tr>
       <tr>
-        <td><strong>LambdaTest</strong></td>
+        <td>{p_badge_cell("LambdaTest", [("partner_lambdatest.png", 54)], h=11)}</td>
         <td>Free LambdaTest Live Plan for <strong>1 year</strong> across cloud desktop &amp; mobile browsers.</td>
         <td>Interactive cross-browser QA debugging.</td>
       </tr>
       <tr>
-        <td><strong>Requestly</strong></td>
+        <td>{p_badge_cell("Requestly", [("partner_requestly.png", 50)], h=11)}</td>
         <td>Free Requestly Professional Plan (<strong>$270 value</strong>) for <strong>1 year</strong>.</td>
         <td>HTTP mocking, API header/script overrides.</td>
       </tr>
       <tr>
-        <td><strong>Travis CI / Codecov</strong></td>
+        <td>{p_badge_cell("Travis CI &amp; Codecov", [("partner_travis_ci.png", 42), ("partner_codecov.png", 46)], h=11)}</td>
         <td><strong>Travis CI:</strong> Free private repository builds while student. &nbsp; <strong>Codecov:</strong> Free coverage reporting on public &amp; private repos.</td>
         <td>Automated test pipelines &amp; coverage gates.</td>
       </tr>
       <tr>
-        <td><strong>CodeScene / DeepScan</strong></td>
+        <td>{p_badge_cell("CodeScene &amp; DeepScan", [("partner_codescene.png", 50), ("partner_deepscan.png", 48)], h=10)}</td>
         <td><strong>CodeScene:</strong> Student account for private repo behavioral analysis. &nbsp; <strong>DeepScan:</strong> 6-month JS/TS static analysis trial.</td>
         <td>Spot code hotspots, debt &amp; subtle JS bugs.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Developer Infrastructure, Feature Flags, SSH &amp; App Builders</h3>
-  <table>
+  <h3 class="sub" style="margin-top:5px;">Developer Infrastructure, Feature Flags, SSH &amp; App Builders</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Tool / Service</th>
-        <th style="width:76%;">Exact Student Entitlement</th>
+        <th style="width:28%;">Tool / Service</th>
+        <th style="width:72%;">Exact Student Entitlement</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Termius</strong></td>
+        <td>{p_badge_cell("Termius", [("partner_termius.png", 44)], h=12)}</td>
         <td>All Termius Pro &amp; Termius Team SSH/SFTP terminal features free while enrolled (macOS, Linux, Windows, iOS, Android).</td>
       </tr>
       <tr>
-        <td><strong>DevCycle &amp; ConfigCat</strong></td>
+        <td>{p_badge_cell("DevCycle &amp; ConfigCat", [("partner_devcycle.png", 48), ("partner_configcat.png", 40)], h=11)}</td>
         <td><strong>DevCycle:</strong> 1 Free Year Starter Plan (unlimited seats, flags &amp; usage). &nbsp; <strong>ConfigCat:</strong> 1,000 feature flags, unlimited users free.</td>
       </tr>
       <tr>
-        <td><strong>POEditor &amp; ToDiagram</strong></td>
+        <td>{p_badge_cell("POEditor &amp; ToDiagram", [("partner_poeditor.png", 42), ("partner_todiagram.png", 46)], h=11)}</td>
         <td><strong>POEditor:</strong> Plus localization plan free for 1 year. &nbsp; <strong>ToDiagram:</strong> Pro plan (editor, no data limits, 10 cloud docs; excludes AI assistant).</td>
       </tr>
       <tr>
-        <td><strong>Testmail &amp; Pageclip</strong></td>
+        <td>{p_badge_cell("Testmail &amp; Pageclip", [("partner_testmail.png", 46), ("partner_pageclip.png", 46)], h=10)}</td>
         <td><strong>Testmail:</strong> Essential automated email-testing plan free while student. &nbsp; <strong>Pageclip:</strong> Basic HTML form backend free while student.</td>
       </tr>
       <tr>
-        <td><strong>Vaadin / Xojo / Bootstrap Studio / Polypane</strong></td>
+        <td>{p_badge_cell("Vaadin / Xojo / Bootstrap / Polypane", [("partner_vaadin.png", 38), ("partner_xojo.png", 36), ("partner_bootstrap_studio.png", 42), ("partner_polypane.png", 42)], h=10)}</td>
         <td><strong>Vaadin:</strong> Pro commercial Java UI components free. &nbsp; <strong>Xojo:</strong> Pro desktop/web/mobile license free while student. &nbsp; <strong>Bootstrap Studio:</strong> Free desktop web builder license. &nbsp; <strong>Polypane:</strong> 1 year Individual responsive dev browser.</td>
       </tr>
       <tr>
-        <td><strong>Blockchair &amp; Imgbot</strong></td>
+        <td>{p_badge_cell("Blockchair &amp; Imgbot", [("partner_blockchair.png", 44), ("partner_imgbot.png", 38)], h=11)}</td>
         <td><strong>Blockchair:</strong> 100,000 free multi-chain blockchain API requests. &nbsp; <strong>Imgbot:</strong> Free automatic PR image compression for public &amp; private repos.</td>
       </tr>
     </tbody>
@@ -811,108 +979,108 @@ HTML = f"""<!DOCTYPE html>
   </p>
 
   <h3 class="sub" style="margin-top:2px;">Security, Secrets, Auth &amp; Observability (10 Offers)</h3>
-  <table>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Partner</th>
-        <th style="width:76%;">Exact Student Allocation</th>
+        <th style="width:27%;">Partner</th>
+        <th style="width:73%;">Exact Student Allocation</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>1Password / Dashlane</strong></td>
+        <td>{p_badge_cell("1Password &amp; Dashlane", [("partner_1password.png", 52), ("partner_dashlane.png", 44)], h=10)}</td>
         <td><strong>1Password:</strong> Free for <strong>2 years</strong> including 1Password Developer Tools (SSH agent, CLI). &nbsp; <strong>Dashlane:</strong> Premium free for <strong>6 months</strong>.</td>
       </tr>
       <tr>
-        <td><strong>Doppler &amp; Clerk</strong></td>
+        <td>{p_badge_cell("Doppler &amp; Clerk", [("partner_doppler.png", 48), ("partner_clerk.png", 40)], h=10)}</td>
         <td><strong>Doppler:</strong> Free Team secrets management subscription while enrolled. &nbsp; <strong>Clerk:</strong> Free Pro user-authentication plan while student.</td>
       </tr>
       <tr>
-        <td><strong>Sentry</strong></td>
+        <td>{p_badge_cell("Sentry", [("partner_sentry.png", 46)], h=11)}</td>
         <td>Team features with 50K errors, 100K performance transactions, 1 GB attachments, and 500 session replays (1 yr, renewable).</td>
       </tr>
       <tr>
-        <td><strong>Datadog &amp; New Relic</strong></td>
+        <td>{p_badge_cell("Datadog &amp; New Relic", [("partner_datadog.png", 46), ("partner_new_relic.png", 18)], h=12)}</td>
         <td><strong>Datadog:</strong> Pro Account covering up to 10 servers free for <strong>2 years</strong>. &nbsp; <strong>New Relic:</strong> Full free observability tier while enrolled ($300/mo value).</td>
       </tr>
       <tr>
-        <td><strong>Honeybadger / Blackfire / Astra</strong></td>
+        <td>{p_badge_cell("Honeybadger / Blackfire / Astra", [("partner_honeybadger.png", 46), ("partner_blackfire.png", 40), ("partner_astrasecurity.png", 34)], h=10)}</td>
         <td><strong>Honeybadger:</strong> Free Small error-tracking account (1 yr). &nbsp; <strong>Blackfire:</strong> Developer PHP/Python profiler free. &nbsp; <strong>AstraSecurity:</strong> 6 mo firewall &amp; malware scanner.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Interactive Coding Courses &amp; Interview Prep (10 Offers)</h3>
-  <table>
+  <h3 class="sub" style="margin-top:4px;">Interactive Coding Courses &amp; Interview Prep (10 Offers)</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Learning Platform</th>
-        <th style="width:52%;">Verified Offer Duration &amp; Scope</th>
+        <th style="width:27%;">Learning Platform</th>
+        <th style="width:49%;">Verified Offer Duration &amp; Scope</th>
         <th style="width:24%;">Primary Focus</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>DataCamp</strong></td>
+        <td>{p_badge_cell("DataCamp", [("partner_datacamp.png", 48)], h=11)}</td>
         <td><strong>3 months free</strong> (includes GitHub Foundations cert prep path).</td>
         <td>Python, SQL, Data &amp; ML</td>
       </tr>
       <tr>
-        <td><strong>Educative</strong></td>
+        <td>{p_badge_cell("Educative", [("partner_educative.png", 52)], h=10)}</td>
         <td><strong>6 months free</strong> across 70+ text courses + 30% off upgrades.</td>
         <td>Backend, Systems &amp; DSA</td>
       </tr>
       <tr>
-        <td><strong>FrontendMasters</strong></td>
+        <td>{p_badge_cell("FrontendMasters", [("partner_frontendmasters.png", 52)], h=11)}</td>
         <td><strong>6 months free</strong> full access to all workshops and video paths.</td>
         <td>TypeScript, React, Web Perf</td>
       </tr>
       <tr>
-        <td><strong>Boot.dev</strong></td>
+        <td>{p_badge_cell("Boot.dev", [("partner_boot_dev.png", 42)], h=12)}</td>
         <td><strong>3 months free</strong> full interactive backend membership.</td>
         <td>Go, Python, DevOps, SQL</td>
       </tr>
       <tr>
-        <td><strong>Scrimba &amp; Codédex</strong></td>
+        <td>{p_badge_cell("Scrimba &amp; Codédex", [("partner_scrimba.png", 48), ("partner_codedex.png", 48)], h=9)}</td>
         <td><strong>Scrimba:</strong> 1 month Pro (40+ interactive courses). &nbsp; <strong>Codédex:</strong> 1 month Codédex Club.</td>
         <td>Interactive Web &amp; Python</td>
       </tr>
       <tr>
-        <td><strong>GoRails / SymfonyCasts</strong></td>
+        <td>{p_badge_cell("GoRails &amp; SymfonyCasts", [("partner_gorails.png", 46), ("partner_symfonycasts.png", 46)], h=10)}</td>
         <td><strong>GoRails:</strong> 12 months free all Rails/JS lessons. &nbsp; <strong>SymfonyCasts:</strong> 3 months free PHP/Symfony.</td>
         <td>Ruby on Rails &amp; PHP</td>
       </tr>
       <tr>
-        <td><strong>AlgoExpert / InterviewCake</strong></td>
+        <td>{p_badge_cell("AlgoExpert &amp; InterviewCake", [("partner_algoexpert.png", 48), ("partner_interviewcake.png", 48)], h=10)}</td>
         <td><strong>AlgoExpert:</strong> 20 free interview questions + 10% discount. &nbsp; <strong>InterviewCake:</strong> 1 week full prep course.</td>
         <td>Technical Interviews</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Productivity, Design Assets, Payments, Analytics &amp; Hardware/IoT</h3>
-  <table>
+  <h3 class="sub" style="margin-top:4px;">Productivity, Design Assets, Payments, Analytics &amp; Hardware/IoT</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:26%;">Category &amp; Tools</th>
-        <th style="width:74%;">Verified Benefits</th>
+        <th style="width:29%;">Category &amp; Tools</th>
+        <th style="width:71%;">Verified Benefits</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Productivity (M365, Notion, HazeOver, PomoDone)</strong></td>
+        <td>{p_badge_cell("Productivity &amp; Docs", [("partner_microsoft_365.png", 46), ("partner_notion.png", 16), ("partner_notion_template_collection.png", 36), ("partner_hazeover.png", 34), ("partner_pomodone.png", 36)], h=10)}</td>
         <td><strong>Microsoft 365:</strong> Free/discounted AI-enabled Office apps + 1 TB cloud storage. &nbsp; <strong>Notion:</strong> Education Plus plan + additional AI responses + Student Template Collection. &nbsp; <strong>HazeOver:</strong> Free macOS window-focus app license. &nbsp; <strong>PomoDone:</strong> 2 yrs Lite plan.</td>
       </tr>
       <tr>
-        <td><strong>Design &amp; UI Assets</strong></td>
+        <td>{p_badge_cell("Design &amp; UI Assets", [("partner_iconscout.png", 44), ("partner_icons8.png", 36), ("partner_visme.png", 44), ("partner_themeisle.png", 18), ("partner_octicons.png", 16)], h=10)}</td>
         <td><strong>IconScout:</strong> 60 premium icons/mo for 1 yr. &nbsp; <strong>Icons8:</strong> 3 mo icons, photos, illustrations &amp; music. &nbsp; <strong>Visme:</strong> 3 mo Starter presentations/graphics. &nbsp; <strong>Themeisle:</strong> 1 yr Neve Agency WordPress theme. &nbsp; <strong>Octicons:</strong> Open-source GitHub Figma icon resources.</td>
       </tr>
       <tr>
-        <td><strong>Payments &amp; Analytics</strong></td>
+        <td>{p_badge_cell("Payments &amp; Analytics", [("partner_stripe.png", 36), ("partner_simpleanalytics.png", 48), ("partner_appfigures.png", 42)], h=10)}</td>
         <td><strong>Stripe:</strong> <strong>$25</strong> fee-offset credits on Stripe Payments &amp; Billing. &nbsp; <strong>SimpleAnalytics:</strong> 1 yr Starter (100k pageviews/mo). &nbsp; <strong>Appfigures:</strong> 1 yr App Store intelligence.</td>
       </tr>
       <tr>
-        <td><strong>Hardware &amp; IoT</strong></td>
+        <td>{p_badge_cell("Hardware &amp; IoT", [("partner_arduino.png", 22), ("partner_adafruit.png", 38)], h=11)}</td>
         <td><strong>Arduino:</strong> 6 months Arduino Cloud + hardware discounts. &nbsp; <strong>Adafruit:</strong> 1 year Adafruit IO+ cloud MQTT + store discounts.</td>
       </tr>
     </tbody>
@@ -932,35 +1100,44 @@ HTML = f"""<!DOCTYPE html>
   </div>
 
   <h2 class="title">Certifications, Campus Experts &amp; Activation Strategy</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:6px;">
     Beyond software licenses, GitHub Education offers recognized credentials, open-source project exchange, and campus community leadership training for student organizers.
   </p>
 
   <div class="cols-2">
-    <div class="card">
-      <div style="font-weight:800; color:var(--ink); font-size:10.4pt; margin-bottom:4px;">1. GitHub Certifications &amp; Skills</div>
-      <ul style="font-size:8.9pt; margin-bottom:0;">
+    <div class="card" style="padding:7px 9px;">
+      <div class="card-head-flex">
+        <span style="font-weight:800; color:var(--ink); font-size:9.8pt;">1. GitHub Certifications &amp; Skills</span>
+        {logo_row([("extra_github_foundations_badge.png", 18), ("extra_github_skills.png", 18)], h=14)}
+      </div>
+      <ul style="font-size:8.55pt; margin-bottom:0;">
         <li><strong>Exam Pathways:</strong> Official credentials include <em>GitHub Foundations (GH-900)</em>, <em>GitHub Actions</em>, <em>GitHub Advanced Security</em>, and <em>GitHub Copilot</em> at <a href="https://learn.github.com/credentials">learn.github.com/credentials</a>.</li>
         <li><strong>Student Voucher Route:</strong> Inside the Student Pack <em>GitHub Foundations Certification</em> Experience, complete the linked DataCamp learning track to become eligible for exam voucher coverage.</li>
         <li><strong>Free Interactive Labs:</strong> Practice Actions, Merge Conflicts, Pages, and Markdown via repository bot workflows at <a href="https://learn.github.com/skills">learn.github.com/skills</a>.</li>
       </ul>
     </div>
 
-    <div class="card">
-      <div style="font-weight:800; color:var(--ink); font-size:10.4pt; margin-bottom:4px;">2. Community Exchange &amp; Event Kit</div>
-      <ul style="font-size:8.9pt; margin-bottom:0;">
+    <div class="card" style="padding:7px 9px;">
+      <div class="card-head-flex">
+        <span style="font-weight:800; color:var(--ink); font-size:9.8pt;">2. Community Exchange &amp; Event Kit</span>
+        {logo_row([("extra_github_community_exchange.png", 18), ("partner_namecheap.png", 38), ("partner_stripe.png", 28)], h=12)}
+      </div>
+      <ul style="font-size:8.55pt; margin-bottom:0;">
         <li><strong>GitHub Community Exchange:</strong> Submit student repositories to collaborate with peers and learn maintainer workflows across campuses (<a href="https://docs.github.com/en/education/contribute-with-github-community-exchange/getting-started-with-github-community-exchange">Docs guide</a>).</li>
         <li><strong>Hackathon Event Support:</strong> Combine Pack Virtual Event tools (Name.com, Namecheap, Azure, Notion templates, Stripe credits) when hosting student hackathons or coding clubs.</li>
       </ul>
     </div>
   </div>
 
-  <h3 class="sub">GitHub Campus Experts Program (<a href="https://github.com/education/students/campus-expert">github.com/education/students/campus-expert</a>)</h3>
-  <table>
+  <div class="sub-flex" style="margin-top:6px;">
+    <h3 class="sub">GitHub Campus Experts Program (<a href="https://github.com/education/students/campus-expert">github.com/education/students/campus-expert</a>)</h3>
+    {logo_row([("partner_github_campus_experts.png", 44)], h=15)}
+  </div>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:26%;">Phase</th>
-        <th style="width:74%;">Official Eligibility, Application &amp; Training Structure</th>
+        <th style="width:24%;">Phase</th>
+        <th style="width:76%;">Official Eligibility, Application &amp; Training Structure</th>
       </tr>
     </thead>
     <tbody>
@@ -983,18 +1160,21 @@ HTML = f"""<!DOCTYPE html>
     </tbody>
   </table>
 
-  <h3 class="sub">Recommended Order to Activate Benefits (Avoid Wasting Limited Timers)</h3>
-  <p style="font-size:9.1pt;">Many partner offers run on fixed 3-month, 6-month, or 1-year timers starting the day you redeem the code. Claim always-enrolled tools on Day 1 and wait to trigger short timers until you need them for a semester project:</p>
+  <h3 class="sub" style="margin-top:5px;">Recommended Order to Activate Benefits (Avoid Wasting Limited Timers)</h3>
+  <div class="illus" style="margin:2px 0 4px 0;">
+    <img src="{ROADMAP_IMG}" alt="Three-stage Student Developer Pack activation roadmap" style="max-height:37mm; width:auto;" />
+  </div>
+  <p style="font-size:8.65pt; margin-bottom:4px;">Claim always-enrolled core tools on Day 1 and wait to trigger 3-month, 6-month, or 1-week partner timers until you launch a real project or prep week:</p>
   <div class="cols-2">
-    <div class="note" style="margin:0;">
-      <strong>Claim Immediately (Day 1 Setup):</strong><br/>
+    <div class="note" style="margin:0; padding:6px 9px; font-size:8.55pt;">
+      <strong>Stage 01: Claim Immediately (Day 1 Setup)</strong><br/>
       1. GitHub Pro + Copilot Student<br/>
       2. JetBrains All Products Pack (annual renewal)<br/>
       3. 1Password (2 years) + Termius SSH<br/>
       4. Namecheap <code>.me</code> or <code>Name.com</code> portfolio domain
     </div>
-    <div class="note-amber" style="margin:0;">
-      <strong>Claim When Starting a Real Build / Prep:</strong><br/>
+    <div class="note-amber" style="margin:0; padding:6px 9px; font-size:8.55pt;">
+      <strong>Stages 02 &amp; 03: Claim at Launch / Interview Prep</strong><br/>
       1. Heroku ($13/mo x 24 mo) + MongoDB ($50) + Azure ($100)<br/>
       2. DataCamp (3 mo), Educative (6 mo), FrontendMasters (6 mo)<br/>
       3. InterviewCake (1 week timer: claim 7 days before interviews)<br/>
@@ -1016,16 +1196,16 @@ HTML = f"""<!DOCTYPE html>
   </div>
 
   <h2 class="title">All 83 Live Pack Partners &amp; Verification Links</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:5px;">
     Every partner listed below was verified live on <code>https://education.github.com/pack</code>. Check off each tool as you activate it during your degree program.
   </p>
 
-  <div class="card" style="padding:7px 9px; margin-bottom:7px;">
+  <div class="card" style="padding:6px 8px; margin-bottom:6px;">
     {CHECKLIST_HTML}
   </div>
 
-  <h3 class="sub" style="margin-top:4px;">Verified Official GitHub Education URLs (Clickable &amp; Print-Readable)</h3>
-  <table style="font-size:8.45pt; margin-bottom:0;">
+  <h3 class="sub" style="margin-top:3px;">Verified Official GitHub Education URLs (Clickable &amp; Print-Readable)</h3>
+  <table class="dense" style="font-size:8.25pt; margin-bottom:0;">
     <thead>
       <tr>
         <th style="width:32%;">Resource</th>
@@ -1078,6 +1258,9 @@ HTML = f"""<!DOCTYPE html>
 </html>
 """
 
+if "<svg" in HTML.lower():
+    raise RuntimeError("Forbidden <svg tag detected in HTML output")
+
 HTML_OUT.parent.mkdir(parents=True, exist_ok=True)
 PDF_OUT.parent.mkdir(parents=True, exist_ok=True)
 HTML_OUT.write_text(HTML, encoding="utf-8")
@@ -1085,7 +1268,7 @@ print("Wrote HTML:", HTML_OUT)
 
 body_text = HTML.split("</style>", 1)[1]
 for idx, line in enumerate(body_text.splitlines(), 1):
-    if re.search(r"(—|&mdash;|!|Mastering|Superpower|High-Leverage|Unlock|Seamless|Actually|Calmly|Real-World|Golden habit|Never Lose|Delve|Elevate)", line, re.I):
+    if re.search(r"(&mdash;|!|Mastering|Superpower|High-Leverage|Unlock|Seamless|Actually|Calmly|Real-World|Golden habit|Never Lose|Delve|Elevate|\u2014)", line, re.I):
         if "<!--" not in line:
             print(f"SLOP WARNING line {idx}: {line}")
 

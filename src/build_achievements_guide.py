@@ -19,7 +19,28 @@ def badge_uri(filename: str) -> str:
     return f"../assets/badges/{filename}"
 
 
+def logo_src(filename: str) -> str:
+    p = ASSETS / "logos" / filename
+    if not p.exists():
+        raise FileNotFoundError(f"Missing logo asset: {p}")
+    return f"../assets/logos/{filename}"
+
+
+def p_cell(title: str, uris_and_w: list[tuple[str, int]], h: int = 12) -> str:
+    imgs = "".join(
+        f'<img src="{u}" alt="{title}" style="height:{h}px; max-width:{mw}px; width:auto; object-fit:contain; display:block;" />'
+        for u, mw in uris_and_w
+    )
+    return (
+        f'<div style="display:flex; flex-direction:column; gap:2.5px;">'
+        f'<div><strong>{title}</strong></div>'
+        f'<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">{imgs}</div>'
+        f'</div>'
+    )
+
+
 COVER_IMG = "../assets/achievements_cover_white.png"
+PROFILE_ZONES_IMG = "../assets/profile_zones_white.png"
 
 # Active Multi-Tier Badges (16 PNGs)
 PS_DEF = badge_uri("pull-shark-default.png")
@@ -301,6 +322,37 @@ HTML = f"""<!DOCTYPE html>
     height: auto;
     background: #FFFFFF;
   }}
+  table.compact th, table.compact td {{
+    padding: 3.3px 6px;
+    font-size: 8.55pt;
+    line-height: 1.32;
+  }}
+  .brand-row {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin: 2px 0 6px 0;
+  }}
+  .brand-chip {{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2.5px 7px;
+    border: 0.75px solid var(--rule);
+    border-radius: 4px;
+    background: #FFFFFF;
+    font-size: 7.9pt;
+    font-weight: 600;
+    color: var(--ink);
+  }}
+  .brand-chip img {{
+    height: 12px;
+    width: auto;
+    max-width: 34px;
+    object-fit: contain;
+    display: block;
+  }}
 
   .tag {{
     display: inline-block;
@@ -436,8 +488,16 @@ HTML = f"""<!DOCTYPE html>
     A visual, print-ready reference to every badge rendered on a GitHub profile: active multi-tier achievements, single-tier milestones, retired historical records, unreleased concepts, and official Profile Highlights.
   </p>
 
-  <div class="illus" style="margin: 6px 0 10px 0;">
-    <img src="{COVER_IMG}" alt="Isometric diagram of developer achievements" style="max-height: 102mm; width: auto;" />
+  <div class="brand-row">
+    <span class="brand-chip"><img src="{logo_src("extra_icon_github.png")}" alt="GitHub"/><span>GitHub Profiles</span></span>
+    <span class="brand-chip"><img src="{logo_src("partner_github_campus_experts.png")}" alt="Campus Experts"/><span>Campus Experts</span></span>
+    <span class="brand-chip"><img src="{SPON_DEF}" alt="GitHub Sponsors"/><span>GitHub Sponsors</span></span>
+    <span class="brand-chip"><img src="{logo_src("extra_github_skills.png")}" alt="GitHub Skills"/><span>GitHub Skills</span></span>
+    <span class="brand-chip"><img src="{logo_src("extra_github_cli.png")}" alt="gh CLI"/><span>gh CLI Audits</span></span>
+  </div>
+
+  <div class="illus" style="margin: 2px 0 8px 0;">
+    <img src="{COVER_IMG}" alt="Isometric diagram of developer achievements" style="max-height: 95mm; width: auto;" />
   </div>
 
   <div style="margin-top:auto;">
@@ -470,24 +530,28 @@ HTML = f"""<!DOCTYPE html>
     <span>How Badges Work</span>
   </div>
 
-  <h2 class="title">Achievements vs. Highlights and How Visibility Works</h2>
-  <p class="lead">
+  <h2 class="title" style="margin-bottom:3px;">Achievements vs. Highlights and How Visibility Works</h2>
+  <p class="lead" style="margin-bottom:6px; font-size:9.3pt; line-height:1.38;">
     GitHub separates automated contribution milestones (Achievements) from program or account affiliations (Highlights). Understanding which settings control counting keeps your public profile accurate.
   </p>
 
-  <div class="cols-2" style="margin-bottom:6px;">
-    <div class="badge-card" style="margin-bottom:0;">
-      <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">Profile Achievements (Right Sidebar)</div>
-      <p style="font-size:9.2pt; margin-bottom:0;">Triggered automatically by qualifying events on GitHub (merged PRs, co-authored commits, repo stars, accepted discussion answers, fast closes, and sponsorships). Multi-tier badges upgrade through 4 visual levels as counts grow.</p>
+  <div class="cols-2" style="margin-bottom:4px; gap:9px;">
+    <div class="badge-card" style="margin-bottom:0; padding:6px 9px;">
+      <div style="font-weight:700; color:var(--ink); margin-bottom:2px; font-size:9.6pt;">Profile Achievements (Right Sidebar)</div>
+      <p style="font-size:8.6pt; line-height:1.34; margin-bottom:0;">Triggered automatically by qualifying events on GitHub (merged PRs, co-authored commits, repo stars, accepted discussion answers, fast closes, and sponsorships). Multi-tier badges upgrade across 4 levels as counts grow.</p>
     </div>
-    <div class="badge-card" style="margin-bottom:0;">
-      <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">Profile Highlights (Below Your Bio)</div>
-      <p style="font-size:9.2pt; margin-bottom:0;">Recognize account plans or formal community roles rather than raw activity counts: <strong>GitHub Pro</strong>, <strong>Developer Program Member</strong>, <strong>GitHub Campus Expert</strong>, and <strong>GitHub Security Bug Bounty Hunter</strong>.</p>
+    <div class="badge-card" style="margin-bottom:0; padding:6px 9px;">
+      <div style="font-weight:700; color:var(--ink); margin-bottom:2px; font-size:9.6pt;">Profile Highlights (Below Your Bio)</div>
+      <p style="font-size:8.6pt; line-height:1.34; margin-bottom:0;">Recognize account plans or formal community roles rather than raw counts: <strong>GitHub Pro</strong>, <strong>Developer Program Member</strong>, <strong>GitHub Campus Expert</strong>, and <strong>GitHub Security Bug Bounty Hunter</strong>.</p>
     </div>
   </div>
 
-  <h3 class="sub">Complete Badge Classification Summary</h3>
-  <table>
+  <div class="illus" style="margin:2px 0 4px 0;">
+    <img src="{PROFILE_ZONES_IMG}" alt="GitHub profile layout showing Highlights below bio, Achievements sidebar, and Contribution Matrix" style="max-height:43mm; width:auto;" />
+  </div>
+
+  <h3 class="sub" style="margin-top:4px; margin-bottom:3px; font-size:10.2pt;">Complete Badge Classification Summary</h3>
+  <table class="compact" style="margin-bottom:4px;">
     <thead>
       <tr>
         <th style="width:24%;">Category</th>
@@ -519,20 +583,20 @@ HTML = f"""<!DOCTYPE html>
     </tbody>
   </table>
 
-  <h3 class="sub">Privacy, Private Repositories &amp; Skin-Tone Settings</h3>
-  <table>
+  <h3 class="sub" style="margin-top:4px; margin-bottom:3px; font-size:10.2pt;">Privacy, Private Repositories &amp; Skin-Tone Settings</h3>
+  <table class="compact" style="margin-bottom:4px;">
     <thead>
       <tr>
-        <th style="width:28%;">Setting Control</th>
+        <th style="width:27%;">Setting Control</th>
         <th style="width:34%;">Exact Path on GitHub.com</th>
-        <th style="width:38%;">Behavior &amp; Edge Cases</th>
+        <th style="width:39%;">Behavior &amp; Edge Cases</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>Private Repository Counting</strong></td>
         <td>Profile &rarr; Contribution settings &rarr; <em>Show private contributions &amp; achievements</em></td>
-        <td>Off by default (only public repos count). Enabling it lets private PRs and stars increment badges without exposing private repo URLs to visitors.</td>
+        <td>Off by default (only public repos count). Enabling it lets private PRs and stars increment badges without exposing private repo URLs.</td>
       </tr>
       <tr>
         <td><strong>Hide Individual Badges</strong></td>
@@ -542,17 +606,17 @@ HTML = f"""<!DOCTYPE html>
       <tr>
         <td><strong>Emoji Skin-Tone Variants</strong></td>
         <td><code>github.com/settings/appearance</code> &rarr; <em>Emoji skin tone preference</em></td>
-        <td>Dynamically updates the visual artwork layers on badges featuring hands (<strong>Quickdraw</strong> and <strong>Starstruck</strong>) to match your chosen tone.</td>
+        <td>Dynamically updates the artwork layers on badges featuring hands (<strong>Quickdraw</strong> and <strong>Starstruck</strong>) to match your tone.</td>
       </tr>
       <tr>
         <td><strong>Deleted Repositories</strong></td>
         <td>Automatic background sync</td>
-        <td>If a repository containing a qualifying issue or merged PR is deleted or made inaccessible, single-tier triggers may label as <code>inaccessible</code> or recount.</td>
+        <td>If a repo containing a qualifying issue or merged PR is deleted or made private/inaccessible, single-tier triggers may recount.</td>
       </tr>
     </tbody>
   </table>
 
-  <div class="note">
+  <div class="note" style="margin:3px 0 4px 0; padding:5px 9px; font-size:8.65pt; line-height:1.34;">
     <strong>Commit Email Link Check:</strong> Achievements such as <strong>Pull Shark</strong> and <strong>Pair Extraordinaire</strong> only link activity to your account if the commit author or <code>Co-authored-by</code> email address is verified in <code>github.com/settings/emails</code>. Always check <code>git config user.email</code> before pushing.
   </div>
 
@@ -953,47 +1017,53 @@ HTML = f"""<!DOCTYPE html>
     </thead>
     <tbody>
       <tr>
-        <td><strong>GitHub Pro</strong></td>
+        <td>{p_cell("GitHub Pro", [(logo_src("extra_icon_github.png"), 16), (logo_src("partner_github.png"), 38)], h=11)}</td>
         <td>Active paid GitHub Pro plan OR verified <strong>GitHub Student Developer Pack</strong> (free for enrolled students).</td>
         <td><a href="https://education.github.com/pack">education.github.com/pack</a><br/>Can be hidden or shown via account billing/profile preferences.</td>
       </tr>
       <tr>
-        <td><strong>Developer Program Member</strong></td>
+        <td>{p_cell("Developer Program Member", [(logo_src("extra_github_avatar.png"), 15), (logo_src("extra_github_actions.png"), 15)], h=12)}</td>
         <td>Free registration for developers building OAuth Apps, GitHub Apps, or API integrations on GitHub.</td>
         <td><a href="https://docs.github.com/en/integrations/concepts/github-developer-program">docs.github.com/en/integrations/concepts/github-developer-program</a><br/>Register with an existing GitHub account and a valid OAuth/GitHub App.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Campus Expert</strong></td>
+        <td>{p_cell("GitHub Campus Expert", [(logo_src("partner_github_campus_experts.png"), 42)], h=13)}</td>
         <td>Apply as a university student aged 18+ with &gt;1 year left before graduation and 6+ months on GitHub; complete the 6-week leadership training.</td>
         <td><a href="https://github.com/education/students/campus-expert">github.com/education/students/campus-expert</a><br/>Permanent recognition for accepted student community leaders.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Security Bug Bounty Hunter</strong></td>
+        <td>{p_cell("Security Bug Bounty Hunter", [(logo_src("extra_icon_github.png"), 16)], h=12)}</td>
         <td>Responsibly report a valid, in-scope security vulnerability accepted by GitHub Security through the official bounty program.</td>
         <td><a href="https://bounty.github.com/">bounty.github.com</a><br/>Requires triaged, confirmed severity acceptance.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Sponsors</strong></td>
+        <td>{p_cell("GitHub Sponsors", [(SPON_DEF, 20)], h=15)}</td>
         <td>Enabled upon joining GitHub Sponsors as a maintainer/creator receiving sponsorships or visibly sponsoring others.</td>
         <td><a href="https://github.com/sponsors/explore">github.com/sponsors/explore</a><br/>Displays creator or sponsor recognition under Highlights.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Organic Achievement Growth Workflow (Recruiter-Ready)</h3>
-  <p>Hiring maintainers inspect the repositories linked inside a badge modal by clicking the medallion. Building real work ensures every click shows substantial code rather than disposable sandbox repos:</p>
+  <h3 class="sub" style="margin-top:6px;">Organic Achievement Growth Workflow (Recruiter-Ready)</h3>
+  <p style="font-size:9.1pt; margin-bottom:5px;">Hiring maintainers inspect the repositories linked inside a badge modal by clicking the medallion. Building real work ensures every click shows substantial code rather than disposable sandbox repos:</p>
   <div class="cols-2">
-    <div class="badge-card" style="margin-bottom:0;">
-      <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">1. Pull Shark + Pair Extraordinaire</div>
-      <ul style="font-size:9pt; margin-bottom:0;">
+    <div class="badge-card" style="margin-bottom:0; padding:8px 10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-weight:700; color:var(--ink);">1. Pull Shark + Pair Extraordinaire</span>
+        <span style="display:inline-flex; gap:4px;"><img src="{PS_DEF}" style="height:17px; width:17px;" alt="Pull Shark"/><img src="{PE_DEF}" style="height:17px; width:17px;" alt="Pair Extraordinaire"/></span>
+      </div>
+      <ul style="font-size:8.7pt; margin-bottom:0;">
         <li>Work on feature branches and merge via PRs even on solo capstone repos to practice CI and clean squash history.</li>
         <li>Contribute bugfixes and test coverage to active open-source libraries via <code>good first issue</code> tickets.</li>
         <li>Pair with teammates on hackathons and course projects using <code>Co-authored-by:</code> trailers.</li>
       </ul>
     </div>
-    <div class="badge-card" style="margin-bottom:0;">
-      <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">2. Galaxy Brain + Starstruck</div>
-      <ul style="font-size:9pt; margin-bottom:0;">
+    <div class="badge-card" style="margin-bottom:0; padding:8px 10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-weight:700; color:var(--ink);">2. Galaxy Brain + Starstruck</span>
+        <span style="display:inline-flex; gap:4px;"><img src="{GB_DEF}" style="height:17px; width:17px;" alt="Galaxy Brain"/><img src="{SS_DEF}" style="height:17px; width:17px;" alt="Starstruck"/></span>
+      </div>
+      <ul style="font-size:8.7pt; margin-bottom:0;">
         <li>Answer installation or error threads inside Q&amp;A Discussions on tools you already use in class or side projects.</li>
         <li>Publish useful starter templates, CLI utilities, or clean study notes with crisp documentation and screenshots to grow Starstruck naturally.</li>
       </ul>
@@ -1017,7 +1087,14 @@ HTML = f"""<!DOCTYPE html>
     <span>Verification &amp; Links</span>
   </div>
 
-  <h2 class="title">Checking Progress via Git &amp; <code>gh</code> CLI</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 class="title" style="margin-bottom:3px;">Checking Progress via Git &amp; <code>gh</code> CLI</h2>
+    <div style="display:inline-flex; gap:6px; align-items:center;">
+      <img src="{logo_src("extra_git_brand.png")}" alt="Git" style="height:16px; width:auto;" />
+      <img src="{logo_src("extra_github_cli.png")}" alt="GitHub CLI" style="height:16px; width:auto;" />
+      <img src="{logo_src("extra_icon_github.png")}" alt="GitHub" style="height:16px; width:auto;" />
+    </div>
+  </div>
   <p class="lead">
     Because GitHub does not expose a dedicated public REST endpoint for achievement tiers, you can measure exact progress toward each threshold locally using Git and GitHub CLI.
   </p>
@@ -1117,6 +1194,9 @@ HTML = f"""<!DOCTYPE html>
 </html>
 """
 
+if "<svg" in HTML.lower():
+    raise RuntimeError("Forbidden <svg tag detected in HTML output")
+
 HTML_OUT.parent.mkdir(parents=True, exist_ok=True)
 PDF_OUT.parent.mkdir(parents=True, exist_ok=True)
 HTML_OUT.write_text(HTML, encoding="utf-8")
@@ -1124,7 +1204,7 @@ print("Wrote HTML:", HTML_OUT)
 
 body_text = HTML.split("</style>", 1)[1]
 for idx, line in enumerate(body_text.splitlines(), 1):
-    if re.search(r"(—|&mdash;|!|Mastering|Superpower|High-Leverage|Unlock|Seamless|Actually|Calmly|Real-World|Golden habit|Never Lose|Delve|Elevate)", line, re.I):
+    if re.search(r"(&mdash;|!|Mastering|Superpower|High-Leverage|Unlock|Seamless|Actually|Calmly|Real-World|Golden habit|Never Lose|Delve|Elevate|\u2014)", line, re.I):
         if "<!--" not in line:
             print(f"SLOP WARNING line {idx}: {line}")
 

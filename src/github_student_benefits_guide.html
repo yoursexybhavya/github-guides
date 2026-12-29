@@ -285,13 +285,99 @@
     margin: 0;
   }
   ul.chk-list li {
-    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 1.5px;
     border-bottom: 0.6px dotted var(--rule);
     padding-bottom: 1.5px;
   }
   .chk {
     color: var(--subtle);
-    font-size: 8.8pt;
+    font-size: 8.4pt;
+    flex-shrink: 0;
+  }
+  .chk-ic {
+    width: 24px;
+    height: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .chk-ic img {
+    max-width: 24px;
+    max-height: 11px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .chk-lbl {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Cover Wall & Table Partner Logos */
+  .logo-wall {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    margin: 4px 0 8px 0;
+  }
+  .wall-tile {
+    border: 0.75px solid var(--rule);
+    border-radius: 4px;
+    background: #FFFFFF;
+    height: 22px;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wall-tile img {
+    max-height: 14px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .p-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+  }
+  .logo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .sub-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sub-flex h3.sub {
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
+  }
+  .card-head-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  table.dense th, table.dense td {
+    padding: 3.1px 5px;
+    font-size: 8.45pt;
+    line-height: 1.29;
   }
 </style>
 </head>
@@ -310,8 +396,10 @@
     A print-ready reference to qualifying for GitHub Education, activating free GitHub Pro and Copilot Student, claiming all 83 live partner tools from education.github.com/pack, earning certifications, and joining Campus Experts.
   </p>
 
-  <div class="illus" style="margin: 4px 0 8px 0;">
-    <img src="../assets/student_cover_white.png" alt="Isometric diagram of student developer toolkit" style="max-height: 108mm; width: auto;" />
+  <div class="logo-wall"><div class="wall-tile"><img src="../assets/logos/partner_github.png" alt="GitHub" style="max-width:48px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_github_copilot.png" alt="Copilot" style="max-width:20px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_microsoft_azure.png" alt="Azure" style="max-width:54px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_jetbrains.png" alt="JetBrains" style="max-width:54px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_visual_studio_code.png" alt="VS Code" style="max-width:20px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_heroku.png" alt="Heroku" style="max-width:46px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_mongodb.png" alt="MongoDB" style="max-width:54px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_appwrite.png" alt="Appwrite" style="max-width:54px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_namecheap.png" alt="Namecheap" style="max-width:54px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_name_com.png" alt="Name.com" style="max-width:20px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_datadog.png" alt="Datadog" style="max-width:48px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_sentry.png" alt="Sentry" style="max-width:48px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_stripe.png" alt="Stripe" style="max-width:40px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_notion.png" alt="Notion" style="max-width:20px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_datacamp.png" alt="DataCamp" style="max-width:52px;" /></div><div class="wall-tile"><img src="../assets/logos/partner_1password.png" alt="1Password" style="max-width:56px;" /></div></div>
+
+  <div class="illus" style="margin: 2px 0 6px 0;">
+    <img src="../assets/student_cover_white.png" alt="Isometric diagram of student developer toolkit" style="max-height: 92mm; width: auto;" />
   </div>
 
   <div style="margin-top:auto;">
@@ -358,63 +446,69 @@
     Once your GitHub Education application is approved at <a href="https://github.com/settings/education/benefits">github.com/settings/education/benefits</a>, native platform upgrades attach automatically without entering a credit card.
   </p>
 
-  <table>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Benefit</th>
-        <th style="width:36%;">Exact Student Allocation</th>
+        <th style="width:25%;">Benefit</th>
+        <th style="width:35%;">Exact Student Allocation</th>
         <th style="width:40%;">Where You Use It</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>GitHub Pro</strong></td>
+        <td><div class="p-cell"><div><strong>GitHub Pro</strong></div><div class="logo-row"><img src="../assets/logos/extra_icon_github.png" alt="extra_icon_github.png" style="height:12px; max-width:16px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_github.png" alt="partner_github.png" style="height:12px; max-width:40px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free while enrolled (highlights badge + unlimited public/private repos).</td>
         <td>Protected branches, <code>CODEOWNERS</code>, required reviewers, draft PRs, wiki on private repos, and repository insights.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Copilot Student</strong></td>
+        <td><div class="p-cell"><div><strong>GitHub Copilot Student</strong></div><div class="logo-row"><img src="../assets/logos/partner_github_copilot.png" alt="partner_github_copilot.png" style="height:13px; max-width:20px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/extra_github_copilot_glow.png" alt="extra_github_copilot_glow.png" style="height:13px; max-width:18px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Unlimited inline completions &amp; next-edit suggestions + monthly GitHub AI Credits + limited chat/agent (auto model selection).</td>
         <td>Activate at <a href="https://github.com/settings/copilot">github.com/settings/copilot</a> inside VS Code, JetBrains IDEs, Neovim, or GitHub CLI.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Codespaces</strong></td>
+        <td><div class="p-cell"><div><strong>GitHub Codespaces</strong></div><div class="logo-row"><img src="../assets/logos/partner_github_codespaces.png" alt="partner_github_codespaces.png" style="height:13px; max-width:20px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/extra_icon_codespaces.png" alt="extra_icon_codespaces.png" style="height:13px; max-width:18px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>180 core-hours/month</strong> plus <strong>20 GB storage/month</strong> at Pro limits.</td>
         <td>Launch full cloud Linux devcontainers in a browser when working from low-RAM laptops or lab PCs.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Actions</strong></td>
+        <td><div class="p-cell"><div><strong>GitHub Actions</strong></div><div class="logo-row"><img src="../assets/logos/extra_github_actions.png" alt="extra_github_actions.png" style="height:13px; max-width:18px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>3,000 CI/CD minutes/month</strong> plus <strong>2 GB</strong> GitHub Packages storage.</td>
         <td>Run automated unit tests, linters, Docker builds, and releases across private coursework repos.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Pages</strong></td>
+        <td><div class="p-cell"><div><strong>GitHub Pages</strong></div><div class="logo-row"><img src="../assets/logos/partner_github_pages.png" alt="partner_github_pages.png" style="height:14px; max-width:18px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>1 personal/org site (<code>user.github.io</code>) + unlimited project sites.</td>
         <td>Host static portfolios, project documentation, and class demos with HTTPS on custom student domains.</td>
       </tr>
       <tr>
-        <td><strong>GitHub Desktop &amp; CLI</strong></td>
+        <td><div class="p-cell"><div><strong>GitHub Desktop &amp; CLI</strong></div><div class="logo-row"><img src="../assets/logos/partner_github_desktop.png" alt="partner_github_desktop.png" style="height:13px; max-width:18px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/extra_github_cli.png" alt="extra_github_cli.png" style="height:13px; max-width:18px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free official GUI (<a href="https://desktop.github.com/">desktop.github.com</a>) &amp; CLI (<a href="https://cli.github.com/">cli.github.com</a>).</td>
         <td>Manage forks, PRs, Actions logs, and releases cleanly from desktop or terminal.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">GitHub Education Experiences (Curated Multi-Tool Starter Bundles)</h3>
-  <p style="font-size:9.3pt;">Inside <a href="https://education.github.com/pack">education.github.com/pack</a>, GitHub pairs relevant Pack offers together with guided primers:</p>
+  <h3 class="sub" style="margin-top:6px;">GitHub Education Experiences (Curated Multi-Tool Starter Bundles)</h3>
+  <p style="font-size:9.1pt; margin-bottom:5px;">Inside <a href="https://education.github.com/pack">education.github.com/pack</a>, GitHub pairs relevant Pack offers together with guided primers:</p>
   <div class="cols-2">
-    <div class="card">
-      <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">Foundational Coding &amp; Workflow Bundles</div>
-      <ul style="font-size:8.9pt; margin-bottom:0;">
+    <div class="card" style="padding:7px 9px;">
+      <div class="card-head-flex">
+        <span style="font-weight:700; color:var(--ink);">Foundational Coding &amp; Workflow Bundles</span>
+        <div class="logo-row"><img src="../assets/logos/extra_icon_vscode.png" alt="extra_icon_vscode.png" style="height:12px; max-width:14px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/extra_icon_opensource.png" alt="extra_icon_opensource.png" style="height:12px; max-width:14px; width:auto; object-fit:contain; display:block;" /></div>
+      </div>
+      <ul style="font-size:8.7pt; margin-bottom:0;">
         <li><strong>Intro to Copilot:</strong> GitHub Copilot Student + Codespaces + VS Code templates.</li>
         <li><strong>Intro to GitHub Flow:</strong> Branching, commits, and Pull Requests using <code>/experiences/intro_to_github</code>.</li>
         <li><strong>LaunchPad Profile README:</strong> Portfolio layout and custom profile repository templates.</li>
         <li><strong>Intro to Open Source:</strong> Issue discovery, repository vocabulary, and contributor pathways.</li>
       </ul>
     </div>
-    <div class="card">
-      <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">Specialization &amp; Career Tracks</div>
-      <ul style="font-size:8.9pt; margin-bottom:0;">
+    <div class="card" style="padding:7px 9px;">
+      <div class="card-head-flex">
+        <span style="font-weight:700; color:var(--ink);">Specialization &amp; Career Tracks</span>
+        <div class="logo-row"><img src="../assets/logos/extra_github_foundations_badge.png" alt="extra_github_foundations_badge.png" style="height:13px; max-width:16px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/extra_icon_datacamp.png" alt="extra_icon_datacamp.png" style="height:13px; max-width:14px; width:auto; object-fit:contain; display:block;" /></div>
+      </div>
+      <ul style="font-size:8.7pt; margin-bottom:0;">
         <li><strong>GitHub Foundations Certification:</strong> DataCamp prep track + Azure + exam voucher guides.</li>
         <li><strong>ML &amp; Data Science / Intro to Web Dev / Mobile App Dev:</strong> Language-specific Pack activation kits.</li>
         <li><strong>AI Prompt Engineering &amp; Tech Writing:</strong> Documentation and prompt structuring workflows.</li>
@@ -456,7 +550,10 @@
     <div><strong style="color:var(--accent);">4. Pack Access</strong><br/>Activate Pro, Copilot Student &amp; all 83 live partner tools.</div>
   </div>
 
-  <h3 class="sub" style="margin-top:2px;">Official Eligibility Criteria</h3>
+  <div class="sub-flex" style="margin-top:2px;">
+    <h3 class="sub">Official Eligibility Criteria</h3>
+    <div class="logo-row"><img src="../assets/logos/extra_icon_github.png" alt="extra_icon_github.png" style="height:12px; max-width:16px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_github.png" alt="partner_github.png" style="height:12px; max-width:38px; width:auto; object-fit:contain; display:block;" /></div>
+  </div>
   <ul style="font-size:9.3pt;">
     <li><strong>Age &amp; Enrollment:</strong> Aged <strong>13+</strong> and currently enrolled in a degree- or diploma-granting institution (high school, college, university, or accredited homeschool).</li>
     <li><strong>Personal Account &amp; Security:</strong> Owned personal GitHub account protected with two-factor authentication (<code>github.com/settings/security</code>).</li>
@@ -516,108 +613,108 @@
   </p>
 
   <h3 class="sub" style="margin-top:2px;">Domains &amp; SSL Certificates (3 Offers)</h3>
-  <table>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:20%;">Partner</th>
-        <th style="width:46%;">Verified Student Benefit</th>
+        <th style="width:22%;">Partner</th>
+        <th style="width:44%;">Verified Student Benefit</th>
         <th style="width:34%;">Support &amp; Notes</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Name.com</strong></td>
+        <td><div class="p-cell"><div><strong>Name.com</strong></div><div class="logo-row"><img src="../assets/logos/partner_name_com.png" alt="partner_name_com.png" style="height:13px; max-width:18px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free domain for 1 year from 25+ extensions (<code>.live</code>, <code>.studio</code>, <code>.software</code>, <code>.app</code>, <code>.dev</code>, and more).</td>
         <td><a href="https://www.name.com/support-ticket">name.com/support-ticket</a><br/>Use a unique account email/address to avoid duplicate blocks.</td>
       </tr>
       <tr>
-        <td><strong>Namecheap</strong></td>
+        <td><div class="p-cell"><div><strong>Namecheap</strong></div><div class="logo-row"><img src="../assets/logos/partner_namecheap.png" alt="partner_namecheap.png" style="height:12px; max-width:54px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>1 year domain registration on <code>.me</code> TLD plus 1 free SSL certificate for 1 year.</td>
         <td><a href="https://www.namecheap.com/support.aspx">namecheap.com/support.aspx</a><br/>Connect cleanly to GitHub Pages via A/CNAME DNS records.</td>
       </tr>
       <tr>
-        <td><strong>.TECH</strong></td>
+        <td><div class="p-cell"><div><strong>.TECH</strong></div><div class="logo-row"><img src="../assets/logos/partner_tech.png" alt="partner_tech.png" style="height:13px; max-width:26px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>One standard <code>.TECH</code> domain registration free for 1 year.</td>
         <td><code>techsquad@get.tech</code></td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Cloud Compute, Emulators &amp; Deployment Platforms (6 Offers)</h3>
-  <table>
+  <h3 class="sub" style="margin-top:5px;">Cloud Compute, Emulators &amp; Deployment Platforms (6 Offers)</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Partner</th>
-        <th style="width:48%;">Verified Student Benefit</th>
+        <th style="width:25%;">Partner</th>
+        <th style="width:47%;">Verified Student Benefit</th>
         <th style="width:28%;">Support / Eligibility</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Microsoft Azure (18+)</strong></td>
+        <td><div class="p-cell"><div><strong>Microsoft Azure (18+)</strong></div><div class="logo-row"><img src="../assets/logos/partner_microsoft_azure.png" alt="partner_microsoft_azure.png" style="height:11px; max-width:56px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>$100</strong> in Azure credit plus free access to <strong>25+</strong> Azure cloud services (no credit card required).</td>
         <td><a href="https://azure.microsoft.com/en-us/support/options/">azure.microsoft.com/support</a><br/>Ages 18+ with university verification.</td>
       </tr>
       <tr>
-        <td><strong>Microsoft Azure (13 to 17)</strong></td>
+        <td><div class="p-cell"><div><strong>Microsoft Azure (13 to 17)</strong></div><div class="logo-row"><img src="../assets/logos/partner_microsoft_azure_for_ages_13_17.png" alt="partner_microsoft_azure_for_ages_13_17.png" style="height:11px; max-width:56px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free access to Azure App Services, Functions, Notification Hubs, MySQL in-app, Application Insights, Azure DevOps.</td>
         <td>Designed specifically for secondary / high-school learners aged 13 to 17.</td>
       </tr>
       <tr>
-        <td><strong>VS Dev Essentials</strong></td>
+        <td><div class="p-cell"><div><strong>VS Dev Essentials</strong></div><div class="logo-row"><img src="../assets/logos/partner_microsoft_visual_studio_dev_essentials.png" alt="partner_microsoft_visual_studio_dev_essentials.png" style="height:12px; max-width:52px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Visual Studio Community, Pluralsight training, and 1 free year of Azure services (includes $200 1st-month credit).</td>
         <td>Bundled via Microsoft account link inside the Pack portal.</td>
       </tr>
       <tr>
-        <td><strong>Heroku</strong></td>
+        <td><div class="p-cell"><div><strong>Heroku</strong></div><div class="logo-row"><img src="../assets/logos/partner_heroku.png" alt="partner_heroku.png" style="height:12px; max-width:44px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>$13 USD/month</strong> platform credit for <strong>24 months</strong> ($312 total value) to deploy web backends and workers.</td>
         <td><a href="https://help.heroku.com">help.heroku.com</a></td>
       </tr>
       <tr>
-        <td><strong>Appwrite</strong></td>
+        <td><div class="p-cell"><div><strong>Appwrite</strong></div><div class="logo-row"><img src="../assets/logos/partner_appwrite.png" alt="partner_appwrite.png" style="height:11px; max-width:54px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free Education plan (equivalent to Pro limits across 2 projects, $40/mo value) for <strong>6 months</strong>.</td>
         <td>Managed Auth, Databases, Storage &amp; Functions backend.</td>
       </tr>
       <tr>
-        <td><strong>LocalStack</strong></td>
+        <td><div class="p-cell"><div><strong>LocalStack</strong></div><div class="logo-row"><img src="../assets/logos/partner_localstack.png" alt="partner_localstack.png" style="height:12px; max-width:52px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free license to LocalStack's AWS cloud emulator for local integration testing without cloud bills.</td>
         <td>Emulates S3, Lambda, DynamoDB, SQS &amp; IAM offline.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Databases, Data Science &amp; Backend Infrastructure (7 Offers)</h3>
-  <table>
+  <h3 class="sub" style="margin-top:5px;">Databases, Data Science &amp; Backend Infrastructure (7 Offers)</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:20%;">Partner</th>
-        <th style="width:52%;">Verified Student Benefit</th>
-        <th style="width:28%;">Category / Details</th>
+        <th style="width:23%;">Partner</th>
+        <th style="width:50%;">Verified Student Benefit</th>
+        <th style="width:27%;">Category / Details</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>MongoDB</strong></td>
+        <td><div class="p-cell"><div><strong>MongoDB</strong></div><div class="logo-row"><img src="../assets/logos/partner_mongodb.png" alt="partner_mongodb.png" style="height:12px; max-width:52px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>$50</strong> MongoDB Atlas Credits + MongoDB Compass + MongoDB University &amp; free certification ($150 value).</td>
         <td>NoSQL cloud cluster + recognized database credential.</td>
       </tr>
       <tr>
-        <td><strong>Camber</strong></td>
+        <td><div class="p-cell"><div><strong>Camber</strong></div><div class="logo-row"><img src="../assets/logos/partner_camber.png" alt="partner_camber.png" style="height:11px; max-width:52px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free Student plan while enrolled: scientific/data coding agent with <strong>40 compute hrs/mo</strong>, 50 GB storage, 50 messages/mo (connects Postgres, Trino, S3; MCP support).</td>
         <td>Cloud compute continues long data jobs after laptop sleep.</td>
       </tr>
       <tr>
-        <td><strong>Deepnote</strong></td>
+        <td><div class="p-cell"><div><strong>Deepnote</strong></div><div class="logo-row"><img src="../assets/logos/partner_deepnote.png" alt="partner_deepnote.png" style="height:11px; max-width:52px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free Team plan while enrolled: unlimited projects/members, 30-day history, 5 GB RAM / 2 vCPU notebooks, BigQuery/Snowflake connectors.</td>
         <td>Collaborative Jupyter &amp; SQL analytics workspace.</td>
       </tr>
       <tr>
-        <td><strong>SQLGate / PopSQL</strong></td>
+        <td><div class="p-cell"><div><strong>SQLGate &amp; PopSQL</strong></div><div class="logo-row"><img src="../assets/logos/partner_sqlgate.png" alt="partner_sqlgate.png" style="height:10px; max-width:44px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_popsql.png" alt="partner_popsql.png" style="height:10px; max-width:40px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>SQLGate:</strong> Standard Subscription for 1 yr. &nbsp; <strong>PopSQL:</strong> Free Premium collaborative SQL editor while enrolled.</td>
         <td>Database querying &amp; visualization tools.</td>
       </tr>
       <tr>
-        <td><strong>CARTO / Zyte</strong></td>
+        <td><div class="p-cell"><div><strong>CARTO &amp; Zyte</strong></div><div class="logo-row"><img src="../assets/logos/partner_carto.png" alt="partner_carto.png" style="height:11px; max-width:36px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_zyte.png" alt="partner_zyte.png" style="height:11px; max-width:30px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>CARTO:</strong> Upgraded spatial storage &amp; Location Services Credits (2 yrs). &nbsp; <strong>Zyte:</strong> 1 Free Forever Scrapy Cloud Unit (120-day retention).</td>
         <td>Geospatial analysis &amp; scalable web scraping jobs.</td>
       </tr>
@@ -643,107 +740,107 @@
   </p>
 
   <h3 class="sub" style="margin-top:2px;">IDEs, Code Editors &amp; Git GUI Clients</h3>
-  <table>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Partner</th>
-        <th style="width:50%;">Verified Student Benefit</th>
+        <th style="width:25%;">Partner</th>
+        <th style="width:49%;">Verified Student Benefit</th>
         <th style="width:26%;">Support / Scope</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>JetBrains All Products</strong></td>
+        <td><div class="p-cell"><div><strong>JetBrains All Products</strong></div><div class="logo-row"><img src="../assets/logos/partner_jetbrains.png" alt="partner_jetbrains.png" style="height:11px; max-width:54px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free full educational subscription to IntelliJ IDEA Ultimate, PyCharm Pro, WebStorm, CLion, GoLand, Rider, DataGrip, and PhpStorm (renewed annually).</td>
         <td><a href="https://intellij-support.jetbrains.com/hc/en-us">intellij-support.jetbrains.com</a></td>
       </tr>
       <tr>
-        <td><strong>Visual Studio Code</strong></td>
+        <td><div class="p-cell"><div><strong>Visual Studio Code</strong></div><div class="logo-row"><img src="../assets/logos/partner_visual_studio_code.png" alt="partner_visual_studio_code.png" style="height:12px; max-width:18px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/extra_icon_vscode.png" alt="extra_icon_vscode.png" style="height:12px; max-width:16px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Official Coding Packs pre-configured for Java, Python, and .NET setup.</td>
         <td>Instant setup bundles for coursework.</td>
       </tr>
       <tr>
-        <td><strong>GitKraken &amp; GitLens</strong></td>
+        <td><div class="p-cell"><div><strong>GitKraken &amp; GitLens</strong></div><div class="logo-row"><img src="../assets/logos/partner_gitkraken.png" alt="partner_gitkraken.png" style="height:10px; max-width:56px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_gitlens.png" alt="partner_gitlens.png" style="height:10px; max-width:44px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>GitKraken Student Plan: <strong>6 months free</strong>, then up to <strong>80% off</strong> Pro while enrolled (applies to desktop client &amp; GitLens VS Code extension).</td>
         <td>Visual commit graph, rebase UI &amp; blame lenses.</td>
       </tr>
       <tr>
-        <td><strong>Tower / WorkingCopy</strong></td>
+        <td><div class="p-cell"><div><strong>Tower &amp; WorkingCopy</strong></div><div class="logo-row"><img src="../assets/logos/partner_tower.png" alt="partner_tower.png" style="height:11px; max-width:40px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_workingcopy.png" alt="partner_workingcopy.png" style="height:11px; max-width:42px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Tower (Mac/Win):</strong> 6 mo Pro free, then 70% off up to 4 yrs. &nbsp; <strong>WorkingCopy (iOS):</strong> All Pro Git features free while enrolled.</td>
         <td>Desktop &amp; iPad/iPhone native Git repositories.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Cross-Browser Testing, API Proxies, CI &amp; Static Analysis</h3>
-  <table>
+  <h3 class="sub" style="margin-top:5px;">Cross-Browser Testing, API Proxies, CI &amp; Static Analysis</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:22%;">Partner</th>
-        <th style="width:50%;">Verified Student Benefit</th>
-        <th style="width:28%;">Use Case</th>
+        <th style="width:25%;">Partner</th>
+        <th style="width:48%;">Verified Student Benefit</th>
+        <th style="width:27%;">Use Case</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>BrowserStack</strong></td>
+        <td><div class="p-cell"><div><strong>BrowserStack</strong></div><div class="logo-row"><img src="../assets/logos/partner_browserstack.png" alt="partner_browserstack.png" style="height:12px; max-width:54px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free Automate Mobile Plan (1 parallel, 1 user) for <strong>1 year</strong>.</td>
         <td>Test apps on real iOS &amp; Android devices.</td>
       </tr>
       <tr>
-        <td><strong>LambdaTest</strong></td>
+        <td><div class="p-cell"><div><strong>LambdaTest</strong></div><div class="logo-row"><img src="../assets/logos/partner_lambdatest.png" alt="partner_lambdatest.png" style="height:11px; max-width:54px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free LambdaTest Live Plan for <strong>1 year</strong> across cloud desktop &amp; mobile browsers.</td>
         <td>Interactive cross-browser QA debugging.</td>
       </tr>
       <tr>
-        <td><strong>Requestly</strong></td>
+        <td><div class="p-cell"><div><strong>Requestly</strong></div><div class="logo-row"><img src="../assets/logos/partner_requestly.png" alt="partner_requestly.png" style="height:11px; max-width:50px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Free Requestly Professional Plan (<strong>$270 value</strong>) for <strong>1 year</strong>.</td>
         <td>HTTP mocking, API header/script overrides.</td>
       </tr>
       <tr>
-        <td><strong>Travis CI / Codecov</strong></td>
+        <td><div class="p-cell"><div><strong>Travis CI &amp; Codecov</strong></div><div class="logo-row"><img src="../assets/logos/partner_travis_ci.png" alt="partner_travis_ci.png" style="height:11px; max-width:42px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_codecov.png" alt="partner_codecov.png" style="height:11px; max-width:46px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Travis CI:</strong> Free private repository builds while student. &nbsp; <strong>Codecov:</strong> Free coverage reporting on public &amp; private repos.</td>
         <td>Automated test pipelines &amp; coverage gates.</td>
       </tr>
       <tr>
-        <td><strong>CodeScene / DeepScan</strong></td>
+        <td><div class="p-cell"><div><strong>CodeScene &amp; DeepScan</strong></div><div class="logo-row"><img src="../assets/logos/partner_codescene.png" alt="partner_codescene.png" style="height:10px; max-width:50px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_deepscan.png" alt="partner_deepscan.png" style="height:10px; max-width:48px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>CodeScene:</strong> Student account for private repo behavioral analysis. &nbsp; <strong>DeepScan:</strong> 6-month JS/TS static analysis trial.</td>
         <td>Spot code hotspots, debt &amp; subtle JS bugs.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Developer Infrastructure, Feature Flags, SSH &amp; App Builders</h3>
-  <table>
+  <h3 class="sub" style="margin-top:5px;">Developer Infrastructure, Feature Flags, SSH &amp; App Builders</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Tool / Service</th>
-        <th style="width:76%;">Exact Student Entitlement</th>
+        <th style="width:28%;">Tool / Service</th>
+        <th style="width:72%;">Exact Student Entitlement</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Termius</strong></td>
+        <td><div class="p-cell"><div><strong>Termius</strong></div><div class="logo-row"><img src="../assets/logos/partner_termius.png" alt="partner_termius.png" style="height:12px; max-width:44px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>All Termius Pro &amp; Termius Team SSH/SFTP terminal features free while enrolled (macOS, Linux, Windows, iOS, Android).</td>
       </tr>
       <tr>
-        <td><strong>DevCycle &amp; ConfigCat</strong></td>
+        <td><div class="p-cell"><div><strong>DevCycle &amp; ConfigCat</strong></div><div class="logo-row"><img src="../assets/logos/partner_devcycle.png" alt="partner_devcycle.png" style="height:11px; max-width:48px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_configcat.png" alt="partner_configcat.png" style="height:11px; max-width:40px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>DevCycle:</strong> 1 Free Year Starter Plan (unlimited seats, flags &amp; usage). &nbsp; <strong>ConfigCat:</strong> 1,000 feature flags, unlimited users free.</td>
       </tr>
       <tr>
-        <td><strong>POEditor &amp; ToDiagram</strong></td>
+        <td><div class="p-cell"><div><strong>POEditor &amp; ToDiagram</strong></div><div class="logo-row"><img src="../assets/logos/partner_poeditor.png" alt="partner_poeditor.png" style="height:11px; max-width:42px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_todiagram.png" alt="partner_todiagram.png" style="height:11px; max-width:46px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>POEditor:</strong> Plus localization plan free for 1 year. &nbsp; <strong>ToDiagram:</strong> Pro plan (editor, no data limits, 10 cloud docs; excludes AI assistant).</td>
       </tr>
       <tr>
-        <td><strong>Testmail &amp; Pageclip</strong></td>
+        <td><div class="p-cell"><div><strong>Testmail &amp; Pageclip</strong></div><div class="logo-row"><img src="../assets/logos/partner_testmail.png" alt="partner_testmail.png" style="height:10px; max-width:46px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_pageclip.png" alt="partner_pageclip.png" style="height:10px; max-width:46px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Testmail:</strong> Essential automated email-testing plan free while student. &nbsp; <strong>Pageclip:</strong> Basic HTML form backend free while student.</td>
       </tr>
       <tr>
-        <td><strong>Vaadin / Xojo / Bootstrap Studio / Polypane</strong></td>
+        <td><div class="p-cell"><div><strong>Vaadin / Xojo / Bootstrap / Polypane</strong></div><div class="logo-row"><img src="../assets/logos/partner_vaadin.png" alt="partner_vaadin.png" style="height:10px; max-width:38px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_xojo.png" alt="partner_xojo.png" style="height:10px; max-width:36px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_bootstrap_studio.png" alt="partner_bootstrap_studio.png" style="height:10px; max-width:42px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_polypane.png" alt="partner_polypane.png" style="height:10px; max-width:42px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Vaadin:</strong> Pro commercial Java UI components free. &nbsp; <strong>Xojo:</strong> Pro desktop/web/mobile license free while student. &nbsp; <strong>Bootstrap Studio:</strong> Free desktop web builder license. &nbsp; <strong>Polypane:</strong> 1 year Individual responsive dev browser.</td>
       </tr>
       <tr>
-        <td><strong>Blockchair &amp; Imgbot</strong></td>
+        <td><div class="p-cell"><div><strong>Blockchair &amp; Imgbot</strong></div><div class="logo-row"><img src="../assets/logos/partner_blockchair.png" alt="partner_blockchair.png" style="height:11px; max-width:44px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_imgbot.png" alt="partner_imgbot.png" style="height:11px; max-width:38px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Blockchair:</strong> 100,000 free multi-chain blockchain API requests. &nbsp; <strong>Imgbot:</strong> Free automatic PR image compression for public &amp; private repos.</td>
       </tr>
     </tbody>
@@ -768,108 +865,108 @@
   </p>
 
   <h3 class="sub" style="margin-top:2px;">Security, Secrets, Auth &amp; Observability (10 Offers)</h3>
-  <table>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Partner</th>
-        <th style="width:76%;">Exact Student Allocation</th>
+        <th style="width:27%;">Partner</th>
+        <th style="width:73%;">Exact Student Allocation</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>1Password / Dashlane</strong></td>
+        <td><div class="p-cell"><div><strong>1Password &amp; Dashlane</strong></div><div class="logo-row"><img src="../assets/logos/partner_1password.png" alt="partner_1password.png" style="height:10px; max-width:52px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_dashlane.png" alt="partner_dashlane.png" style="height:10px; max-width:44px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>1Password:</strong> Free for <strong>2 years</strong> including 1Password Developer Tools (SSH agent, CLI). &nbsp; <strong>Dashlane:</strong> Premium free for <strong>6 months</strong>.</td>
       </tr>
       <tr>
-        <td><strong>Doppler &amp; Clerk</strong></td>
+        <td><div class="p-cell"><div><strong>Doppler &amp; Clerk</strong></div><div class="logo-row"><img src="../assets/logos/partner_doppler.png" alt="partner_doppler.png" style="height:10px; max-width:48px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_clerk.png" alt="partner_clerk.png" style="height:10px; max-width:40px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Doppler:</strong> Free Team secrets management subscription while enrolled. &nbsp; <strong>Clerk:</strong> Free Pro user-authentication plan while student.</td>
       </tr>
       <tr>
-        <td><strong>Sentry</strong></td>
+        <td><div class="p-cell"><div><strong>Sentry</strong></div><div class="logo-row"><img src="../assets/logos/partner_sentry.png" alt="partner_sentry.png" style="height:11px; max-width:46px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td>Team features with 50K errors, 100K performance transactions, 1 GB attachments, and 500 session replays (1 yr, renewable).</td>
       </tr>
       <tr>
-        <td><strong>Datadog &amp; New Relic</strong></td>
+        <td><div class="p-cell"><div><strong>Datadog &amp; New Relic</strong></div><div class="logo-row"><img src="../assets/logos/partner_datadog.png" alt="partner_datadog.png" style="height:12px; max-width:46px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_new_relic.png" alt="partner_new_relic.png" style="height:12px; max-width:18px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Datadog:</strong> Pro Account covering up to 10 servers free for <strong>2 years</strong>. &nbsp; <strong>New Relic:</strong> Full free observability tier while enrolled ($300/mo value).</td>
       </tr>
       <tr>
-        <td><strong>Honeybadger / Blackfire / Astra</strong></td>
+        <td><div class="p-cell"><div><strong>Honeybadger / Blackfire / Astra</strong></div><div class="logo-row"><img src="../assets/logos/partner_honeybadger.png" alt="partner_honeybadger.png" style="height:10px; max-width:46px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_blackfire.png" alt="partner_blackfire.png" style="height:10px; max-width:40px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_astrasecurity.png" alt="partner_astrasecurity.png" style="height:10px; max-width:34px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Honeybadger:</strong> Free Small error-tracking account (1 yr). &nbsp; <strong>Blackfire:</strong> Developer PHP/Python profiler free. &nbsp; <strong>AstraSecurity:</strong> 6 mo firewall &amp; malware scanner.</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Interactive Coding Courses &amp; Interview Prep (10 Offers)</h3>
-  <table>
+  <h3 class="sub" style="margin-top:4px;">Interactive Coding Courses &amp; Interview Prep (10 Offers)</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:24%;">Learning Platform</th>
-        <th style="width:52%;">Verified Offer Duration &amp; Scope</th>
+        <th style="width:27%;">Learning Platform</th>
+        <th style="width:49%;">Verified Offer Duration &amp; Scope</th>
         <th style="width:24%;">Primary Focus</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>DataCamp</strong></td>
+        <td><div class="p-cell"><div><strong>DataCamp</strong></div><div class="logo-row"><img src="../assets/logos/partner_datacamp.png" alt="partner_datacamp.png" style="height:11px; max-width:48px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>3 months free</strong> (includes GitHub Foundations cert prep path).</td>
         <td>Python, SQL, Data &amp; ML</td>
       </tr>
       <tr>
-        <td><strong>Educative</strong></td>
+        <td><div class="p-cell"><div><strong>Educative</strong></div><div class="logo-row"><img src="../assets/logos/partner_educative.png" alt="partner_educative.png" style="height:10px; max-width:52px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>6 months free</strong> across 70+ text courses + 30% off upgrades.</td>
         <td>Backend, Systems &amp; DSA</td>
       </tr>
       <tr>
-        <td><strong>FrontendMasters</strong></td>
+        <td><div class="p-cell"><div><strong>FrontendMasters</strong></div><div class="logo-row"><img src="../assets/logos/partner_frontendmasters.png" alt="partner_frontendmasters.png" style="height:11px; max-width:52px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>6 months free</strong> full access to all workshops and video paths.</td>
         <td>TypeScript, React, Web Perf</td>
       </tr>
       <tr>
-        <td><strong>Boot.dev</strong></td>
+        <td><div class="p-cell"><div><strong>Boot.dev</strong></div><div class="logo-row"><img src="../assets/logos/partner_boot_dev.png" alt="partner_boot_dev.png" style="height:12px; max-width:42px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>3 months free</strong> full interactive backend membership.</td>
         <td>Go, Python, DevOps, SQL</td>
       </tr>
       <tr>
-        <td><strong>Scrimba &amp; Codédex</strong></td>
+        <td><div class="p-cell"><div><strong>Scrimba &amp; Codédex</strong></div><div class="logo-row"><img src="../assets/logos/partner_scrimba.png" alt="partner_scrimba.png" style="height:9px; max-width:48px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_codedex.png" alt="partner_codedex.png" style="height:9px; max-width:48px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Scrimba:</strong> 1 month Pro (40+ interactive courses). &nbsp; <strong>Codédex:</strong> 1 month Codédex Club.</td>
         <td>Interactive Web &amp; Python</td>
       </tr>
       <tr>
-        <td><strong>GoRails / SymfonyCasts</strong></td>
+        <td><div class="p-cell"><div><strong>GoRails &amp; SymfonyCasts</strong></div><div class="logo-row"><img src="../assets/logos/partner_gorails.png" alt="partner_gorails.png" style="height:10px; max-width:46px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_symfonycasts.png" alt="partner_symfonycasts.png" style="height:10px; max-width:46px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>GoRails:</strong> 12 months free all Rails/JS lessons. &nbsp; <strong>SymfonyCasts:</strong> 3 months free PHP/Symfony.</td>
         <td>Ruby on Rails &amp; PHP</td>
       </tr>
       <tr>
-        <td><strong>AlgoExpert / InterviewCake</strong></td>
+        <td><div class="p-cell"><div><strong>AlgoExpert &amp; InterviewCake</strong></div><div class="logo-row"><img src="../assets/logos/partner_algoexpert.png" alt="partner_algoexpert.png" style="height:10px; max-width:48px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_interviewcake.png" alt="partner_interviewcake.png" style="height:10px; max-width:48px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>AlgoExpert:</strong> 20 free interview questions + 10% discount. &nbsp; <strong>InterviewCake:</strong> 1 week full prep course.</td>
         <td>Technical Interviews</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub">Productivity, Design Assets, Payments, Analytics &amp; Hardware/IoT</h3>
-  <table>
+  <h3 class="sub" style="margin-top:4px;">Productivity, Design Assets, Payments, Analytics &amp; Hardware/IoT</h3>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:26%;">Category &amp; Tools</th>
-        <th style="width:74%;">Verified Benefits</th>
+        <th style="width:29%;">Category &amp; Tools</th>
+        <th style="width:71%;">Verified Benefits</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Productivity (M365, Notion, HazeOver, PomoDone)</strong></td>
+        <td><div class="p-cell"><div><strong>Productivity &amp; Docs</strong></div><div class="logo-row"><img src="../assets/logos/partner_microsoft_365.png" alt="partner_microsoft_365.png" style="height:10px; max-width:46px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_notion.png" alt="partner_notion.png" style="height:10px; max-width:16px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_notion_template_collection.png" alt="partner_notion_template_collection.png" style="height:10px; max-width:36px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_hazeover.png" alt="partner_hazeover.png" style="height:10px; max-width:34px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_pomodone.png" alt="partner_pomodone.png" style="height:10px; max-width:36px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Microsoft 365:</strong> Free/discounted AI-enabled Office apps + 1 TB cloud storage. &nbsp; <strong>Notion:</strong> Education Plus plan + additional AI responses + Student Template Collection. &nbsp; <strong>HazeOver:</strong> Free macOS window-focus app license. &nbsp; <strong>PomoDone:</strong> 2 yrs Lite plan.</td>
       </tr>
       <tr>
-        <td><strong>Design &amp; UI Assets</strong></td>
+        <td><div class="p-cell"><div><strong>Design &amp; UI Assets</strong></div><div class="logo-row"><img src="../assets/logos/partner_iconscout.png" alt="partner_iconscout.png" style="height:10px; max-width:44px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_icons8.png" alt="partner_icons8.png" style="height:10px; max-width:36px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_visme.png" alt="partner_visme.png" style="height:10px; max-width:44px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_themeisle.png" alt="partner_themeisle.png" style="height:10px; max-width:18px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_octicons.png" alt="partner_octicons.png" style="height:10px; max-width:16px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>IconScout:</strong> 60 premium icons/mo for 1 yr. &nbsp; <strong>Icons8:</strong> 3 mo icons, photos, illustrations &amp; music. &nbsp; <strong>Visme:</strong> 3 mo Starter presentations/graphics. &nbsp; <strong>Themeisle:</strong> 1 yr Neve Agency WordPress theme. &nbsp; <strong>Octicons:</strong> Open-source GitHub Figma icon resources.</td>
       </tr>
       <tr>
-        <td><strong>Payments &amp; Analytics</strong></td>
+        <td><div class="p-cell"><div><strong>Payments &amp; Analytics</strong></div><div class="logo-row"><img src="../assets/logos/partner_stripe.png" alt="partner_stripe.png" style="height:10px; max-width:36px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_simpleanalytics.png" alt="partner_simpleanalytics.png" style="height:10px; max-width:48px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_appfigures.png" alt="partner_appfigures.png" style="height:10px; max-width:42px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Stripe:</strong> <strong>$25</strong> fee-offset credits on Stripe Payments &amp; Billing. &nbsp; <strong>SimpleAnalytics:</strong> 1 yr Starter (100k pageviews/mo). &nbsp; <strong>Appfigures:</strong> 1 yr App Store intelligence.</td>
       </tr>
       <tr>
-        <td><strong>Hardware &amp; IoT</strong></td>
+        <td><div class="p-cell"><div><strong>Hardware &amp; IoT</strong></div><div class="logo-row"><img src="../assets/logos/partner_arduino.png" alt="partner_arduino.png" style="height:11px; max-width:22px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_adafruit.png" alt="partner_adafruit.png" style="height:11px; max-width:38px; width:auto; object-fit:contain; display:block;" /></div></div></td>
         <td><strong>Arduino:</strong> 6 months Arduino Cloud + hardware discounts. &nbsp; <strong>Adafruit:</strong> 1 year Adafruit IO+ cloud MQTT + store discounts.</td>
       </tr>
     </tbody>
@@ -889,35 +986,44 @@
   </div>
 
   <h2 class="title">Certifications, Campus Experts &amp; Activation Strategy</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:6px;">
     Beyond software licenses, GitHub Education offers recognized credentials, open-source project exchange, and campus community leadership training for student organizers.
   </p>
 
   <div class="cols-2">
-    <div class="card">
-      <div style="font-weight:800; color:var(--ink); font-size:10.4pt; margin-bottom:4px;">1. GitHub Certifications &amp; Skills</div>
-      <ul style="font-size:8.9pt; margin-bottom:0;">
+    <div class="card" style="padding:7px 9px;">
+      <div class="card-head-flex">
+        <span style="font-weight:800; color:var(--ink); font-size:9.8pt;">1. GitHub Certifications &amp; Skills</span>
+        <div class="logo-row"><img src="../assets/logos/extra_github_foundations_badge.png" alt="extra_github_foundations_badge.png" style="height:14px; max-width:18px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/extra_github_skills.png" alt="extra_github_skills.png" style="height:14px; max-width:18px; width:auto; object-fit:contain; display:block;" /></div>
+      </div>
+      <ul style="font-size:8.55pt; margin-bottom:0;">
         <li><strong>Exam Pathways:</strong> Official credentials include <em>GitHub Foundations (GH-900)</em>, <em>GitHub Actions</em>, <em>GitHub Advanced Security</em>, and <em>GitHub Copilot</em> at <a href="https://learn.github.com/credentials">learn.github.com/credentials</a>.</li>
         <li><strong>Student Voucher Route:</strong> Inside the Student Pack <em>GitHub Foundations Certification</em> Experience, complete the linked DataCamp learning track to become eligible for exam voucher coverage.</li>
         <li><strong>Free Interactive Labs:</strong> Practice Actions, Merge Conflicts, Pages, and Markdown via repository bot workflows at <a href="https://learn.github.com/skills">learn.github.com/skills</a>.</li>
       </ul>
     </div>
 
-    <div class="card">
-      <div style="font-weight:800; color:var(--ink); font-size:10.4pt; margin-bottom:4px;">2. Community Exchange &amp; Event Kit</div>
-      <ul style="font-size:8.9pt; margin-bottom:0;">
+    <div class="card" style="padding:7px 9px;">
+      <div class="card-head-flex">
+        <span style="font-weight:800; color:var(--ink); font-size:9.8pt;">2. Community Exchange &amp; Event Kit</span>
+        <div class="logo-row"><img src="../assets/logos/extra_github_community_exchange.png" alt="extra_github_community_exchange.png" style="height:12px; max-width:18px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_namecheap.png" alt="partner_namecheap.png" style="height:12px; max-width:38px; width:auto; object-fit:contain; display:block;" /><img src="../assets/logos/partner_stripe.png" alt="partner_stripe.png" style="height:12px; max-width:28px; width:auto; object-fit:contain; display:block;" /></div>
+      </div>
+      <ul style="font-size:8.55pt; margin-bottom:0;">
         <li><strong>GitHub Community Exchange:</strong> Submit student repositories to collaborate with peers and learn maintainer workflows across campuses (<a href="https://docs.github.com/en/education/contribute-with-github-community-exchange/getting-started-with-github-community-exchange">Docs guide</a>).</li>
         <li><strong>Hackathon Event Support:</strong> Combine Pack Virtual Event tools (Name.com, Namecheap, Azure, Notion templates, Stripe credits) when hosting student hackathons or coding clubs.</li>
       </ul>
     </div>
   </div>
 
-  <h3 class="sub">GitHub Campus Experts Program (<a href="https://github.com/education/students/campus-expert">github.com/education/students/campus-expert</a>)</h3>
-  <table>
+  <div class="sub-flex" style="margin-top:6px;">
+    <h3 class="sub">GitHub Campus Experts Program (<a href="https://github.com/education/students/campus-expert">github.com/education/students/campus-expert</a>)</h3>
+    <div class="logo-row"><img src="../assets/logos/partner_github_campus_experts.png" alt="partner_github_campus_experts.png" style="height:15px; max-width:44px; width:auto; object-fit:contain; display:block;" /></div>
+  </div>
+  <table class="dense">
     <thead>
       <tr>
-        <th style="width:26%;">Phase</th>
-        <th style="width:74%;">Official Eligibility, Application &amp; Training Structure</th>
+        <th style="width:24%;">Phase</th>
+        <th style="width:76%;">Official Eligibility, Application &amp; Training Structure</th>
       </tr>
     </thead>
     <tbody>
@@ -940,18 +1046,21 @@
     </tbody>
   </table>
 
-  <h3 class="sub">Recommended Order to Activate Benefits (Avoid Wasting Limited Timers)</h3>
-  <p style="font-size:9.1pt;">Many partner offers run on fixed 3-month, 6-month, or 1-year timers starting the day you redeem the code. Claim always-enrolled tools on Day 1 and wait to trigger short timers until you need them for a semester project:</p>
+  <h3 class="sub" style="margin-top:5px;">Recommended Order to Activate Benefits (Avoid Wasting Limited Timers)</h3>
+  <div class="illus" style="margin:2px 0 4px 0;">
+    <img src="../assets/student_roadmap_white.png" alt="Three-stage Student Developer Pack activation roadmap" style="max-height:37mm; width:auto;" />
+  </div>
+  <p style="font-size:8.65pt; margin-bottom:4px;">Claim always-enrolled core tools on Day 1 and wait to trigger 3-month, 6-month, or 1-week partner timers until you launch a real project or prep week:</p>
   <div class="cols-2">
-    <div class="note" style="margin:0;">
-      <strong>Claim Immediately (Day 1 Setup):</strong><br/>
+    <div class="note" style="margin:0; padding:6px 9px; font-size:8.55pt;">
+      <strong>Stage 01: Claim Immediately (Day 1 Setup)</strong><br/>
       1. GitHub Pro + Copilot Student<br/>
       2. JetBrains All Products Pack (annual renewal)<br/>
       3. 1Password (2 years) + Termius SSH<br/>
       4. Namecheap <code>.me</code> or <code>Name.com</code> portfolio domain
     </div>
-    <div class="note-amber" style="margin:0;">
-      <strong>Claim When Starting a Real Build / Prep:</strong><br/>
+    <div class="note-amber" style="margin:0; padding:6px 9px; font-size:8.55pt;">
+      <strong>Stages 02 &amp; 03: Claim at Launch / Interview Prep</strong><br/>
       1. Heroku ($13/mo x 24 mo) + MongoDB ($50) + Azure ($100)<br/>
       2. DataCamp (3 mo), Educative (6 mo), FrontendMasters (6 mo)<br/>
       3. InterviewCake (1 week timer: claim 7 days before interviews)<br/>
@@ -973,16 +1082,16 @@
   </div>
 
   <h2 class="title">All 83 Live Pack Partners &amp; Verification Links</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:5px;">
     Every partner listed below was verified live on <code>https://education.github.com/pack</code>. Check off each tool as you activate it during your degree program.
   </p>
 
-  <div class="card" style="padding:7px 9px; margin-bottom:7px;">
-    <div class='cols-3' style='gap:10px; font-size:8.35pt; line-height:1.38;'><ul class='chk-list'><li><span class='chk'>&#9744;</span> 1. .TECH</li><li><span class='chk'>&#9744;</span> 2. 1Password</li><li><span class='chk'>&#9744;</span> 3. Adafruit</li><li><span class='chk'>&#9744;</span> 4. AlgoExpert</li><li><span class='chk'>&#9744;</span> 5. Appfigures</li><li><span class='chk'>&#9744;</span> 6. Appwrite</li><li><span class='chk'>&#9744;</span> 7. Arduino</li><li><span class='chk'>&#9744;</span> 8. AstraSecurity</li><li><span class='chk'>&#9744;</span> 9. Blackfire</li><li><span class='chk'>&#9744;</span> 10. Blockchair</li><li><span class='chk'>&#9744;</span> 11. Boot.dev</li><li><span class='chk'>&#9744;</span> 12. Bootstrap Studio</li><li><span class='chk'>&#9744;</span> 13. BrowserStack</li><li><span class='chk'>&#9744;</span> 14. Camber</li><li><span class='chk'>&#9744;</span> 15. CARTO</li><li><span class='chk'>&#9744;</span> 16. Clerk</li><li><span class='chk'>&#9744;</span> 17. Codecov</li><li><span class='chk'>&#9744;</span> 18. Codedex</li><li><span class='chk'>&#9744;</span> 19. CodeScene</li><li><span class='chk'>&#9744;</span> 20. ConfigCat</li><li><span class='chk'>&#9744;</span> 21. Dashlane</li><li><span class='chk'>&#9744;</span> 22. DataCamp</li><li><span class='chk'>&#9744;</span> 23. Datadog</li><li><span class='chk'>&#9744;</span> 24. Deepnote</li><li><span class='chk'>&#9744;</span> 25. DeepScan</li><li><span class='chk'>&#9744;</span> 26. DevCycle</li><li><span class='chk'>&#9744;</span> 27. Doppler</li><li><span class='chk'>&#9744;</span> 28. Educative</li></ul><ul class='chk-list'><li><span class='chk'>&#9744;</span> 29. FrontendMasters</li><li><span class='chk'>&#9744;</span> 30. GitHub</li><li><span class='chk'>&#9744;</span> 31. GitHub Campus Experts</li><li><span class='chk'>&#9744;</span> 32. GitHub Codespaces</li><li><span class='chk'>&#9744;</span> 33. GitHub Copilot</li><li><span class='chk'>&#9744;</span> 34. GitHub Desktop</li><li><span class='chk'>&#9744;</span> 35. GitHub Pages</li><li><span class='chk'>&#9744;</span> 36. GitKraken</li><li><span class='chk'>&#9744;</span> 37. GitLens</li><li><span class='chk'>&#9744;</span> 38. GoRails</li><li><span class='chk'>&#9744;</span> 39. HazeOver</li><li><span class='chk'>&#9744;</span> 40. Heroku</li><li><span class='chk'>&#9744;</span> 41. Honeybadger</li><li><span class='chk'>&#9744;</span> 42. Icons8</li><li><span class='chk'>&#9744;</span> 43. IconScout</li><li><span class='chk'>&#9744;</span> 44. Imgbot</li><li><span class='chk'>&#9744;</span> 45. InterviewCake</li><li><span class='chk'>&#9744;</span> 46. JetBrains</li><li><span class='chk'>&#9744;</span> 47. LambdaTest</li><li><span class='chk'>&#9744;</span> 48. LocalStack</li><li><span class='chk'>&#9744;</span> 49. Microsoft 365</li><li><span class='chk'>&#9744;</span> 50. Microsoft Azure</li><li><span class='chk'>&#9744;</span> 51. Microsoft Azure (13-17)</li><li><span class='chk'>&#9744;</span> 52. Microsoft Visual Studio Dev Essentials</li><li><span class='chk'>&#9744;</span> 53. MongoDB</li><li><span class='chk'>&#9744;</span> 54. Name.com</li><li><span class='chk'>&#9744;</span> 55. Namecheap</li><li><span class='chk'>&#9744;</span> 56. New Relic</li></ul><ul class='chk-list'><li><span class='chk'>&#9744;</span> 57. Notion</li><li><span class='chk'>&#9744;</span> 58. Notion Template Collection</li><li><span class='chk'>&#9744;</span> 59. Octicons</li><li><span class='chk'>&#9744;</span> 60. Pageclip</li><li><span class='chk'>&#9744;</span> 61. POEditor</li><li><span class='chk'>&#9744;</span> 62. Polypane</li><li><span class='chk'>&#9744;</span> 63. PomoDone</li><li><span class='chk'>&#9744;</span> 64. PopSQL</li><li><span class='chk'>&#9744;</span> 65. Requestly</li><li><span class='chk'>&#9744;</span> 66. Scrimba</li><li><span class='chk'>&#9744;</span> 67. Sentry</li><li><span class='chk'>&#9744;</span> 68. SimpleAnalytics</li><li><span class='chk'>&#9744;</span> 69. SQLGate</li><li><span class='chk'>&#9744;</span> 70. Stripe</li><li><span class='chk'>&#9744;</span> 71. SymfonyCasts</li><li><span class='chk'>&#9744;</span> 72. Termius</li><li><span class='chk'>&#9744;</span> 73. Testmail</li><li><span class='chk'>&#9744;</span> 74. Themeisle</li><li><span class='chk'>&#9744;</span> 75. ToDiagram</li><li><span class='chk'>&#9744;</span> 76. Tower</li><li><span class='chk'>&#9744;</span> 77. Travis CI</li><li><span class='chk'>&#9744;</span> 78. Vaadin</li><li><span class='chk'>&#9744;</span> 79. Visme</li><li><span class='chk'>&#9744;</span> 80. Visual Studio Code</li><li><span class='chk'>&#9744;</span> 81. WorkingCopy</li><li><span class='chk'>&#9744;</span> 82. Xojo</li><li><span class='chk'>&#9744;</span> 83. Zyte</li></ul></div>
+  <div class="card" style="padding:6px 8px; margin-bottom:6px;">
+    <div class='cols-3' style='gap:9px; font-size:7.9pt; line-height:1.25;'><ul class='chk-list'><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_tech.png" alt=".TECH" /></span><span class="chk-lbl">1. .TECH</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_1password.png" alt="1Password" /></span><span class="chk-lbl">2. 1Password</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_adafruit.png" alt="Adafruit" /></span><span class="chk-lbl">3. Adafruit</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_algoexpert.png" alt="AlgoExpert" /></span><span class="chk-lbl">4. AlgoExpert</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_appfigures.png" alt="Appfigures" /></span><span class="chk-lbl">5. Appfigures</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_appwrite.png" alt="Appwrite" /></span><span class="chk-lbl">6. Appwrite</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_arduino.png" alt="Arduino" /></span><span class="chk-lbl">7. Arduino</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_astrasecurity.png" alt="AstraSecurity" /></span><span class="chk-lbl">8. AstraSecurity</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_blackfire.png" alt="Blackfire" /></span><span class="chk-lbl">9. Blackfire</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_blockchair.png" alt="Blockchair" /></span><span class="chk-lbl">10. Blockchair</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_boot_dev.png" alt="Boot.dev" /></span><span class="chk-lbl">11. Boot.dev</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_bootstrap_studio.png" alt="Bootstrap Studio" /></span><span class="chk-lbl">12. Bootstrap Studio</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_browserstack.png" alt="BrowserStack" /></span><span class="chk-lbl">13. BrowserStack</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_camber.png" alt="Camber" /></span><span class="chk-lbl">14. Camber</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_carto.png" alt="CARTO" /></span><span class="chk-lbl">15. CARTO</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_clerk.png" alt="Clerk" /></span><span class="chk-lbl">16. Clerk</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_codecov.png" alt="Codecov" /></span><span class="chk-lbl">17. Codecov</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_codedex.png" alt="Codedex" /></span><span class="chk-lbl">18. Codedex</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_codescene.png" alt="CodeScene" /></span><span class="chk-lbl">19. CodeScene</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_configcat.png" alt="ConfigCat" /></span><span class="chk-lbl">20. ConfigCat</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_dashlane.png" alt="Dashlane" /></span><span class="chk-lbl">21. Dashlane</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_datacamp.png" alt="DataCamp" /></span><span class="chk-lbl">22. DataCamp</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_datadog.png" alt="Datadog" /></span><span class="chk-lbl">23. Datadog</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_deepnote.png" alt="Deepnote" /></span><span class="chk-lbl">24. Deepnote</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_deepscan.png" alt="DeepScan" /></span><span class="chk-lbl">25. DeepScan</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_devcycle.png" alt="DevCycle" /></span><span class="chk-lbl">26. DevCycle</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_doppler.png" alt="Doppler" /></span><span class="chk-lbl">27. Doppler</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_educative.png" alt="Educative" /></span><span class="chk-lbl">28. Educative</span></li></ul><ul class='chk-list'><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_frontendmasters.png" alt="FrontendMasters" /></span><span class="chk-lbl">29. FrontendMasters</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_github.png" alt="GitHub" /></span><span class="chk-lbl">30. GitHub</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_github_campus_experts.png" alt="GitHub Campus Experts" /></span><span class="chk-lbl">31. GitHub Campus Experts</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_github_codespaces.png" alt="GitHub Codespaces" /></span><span class="chk-lbl">32. GitHub Codespaces</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_github_copilot.png" alt="GitHub Copilot" /></span><span class="chk-lbl">33. GitHub Copilot</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_github_desktop.png" alt="GitHub Desktop" /></span><span class="chk-lbl">34. GitHub Desktop</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_github_pages.png" alt="GitHub Pages" /></span><span class="chk-lbl">35. GitHub Pages</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_gitkraken.png" alt="GitKraken" /></span><span class="chk-lbl">36. GitKraken</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_gitlens.png" alt="GitLens" /></span><span class="chk-lbl">37. GitLens</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_gorails.png" alt="GoRails" /></span><span class="chk-lbl">38. GoRails</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_hazeover.png" alt="HazeOver" /></span><span class="chk-lbl">39. HazeOver</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_heroku.png" alt="Heroku" /></span><span class="chk-lbl">40. Heroku</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_honeybadger.png" alt="Honeybadger" /></span><span class="chk-lbl">41. Honeybadger</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_icons8.png" alt="Icons8" /></span><span class="chk-lbl">42. Icons8</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_iconscout.png" alt="IconScout" /></span><span class="chk-lbl">43. IconScout</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_imgbot.png" alt="Imgbot" /></span><span class="chk-lbl">44. Imgbot</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_interviewcake.png" alt="InterviewCake" /></span><span class="chk-lbl">45. InterviewCake</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_jetbrains.png" alt="JetBrains" /></span><span class="chk-lbl">46. JetBrains</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_lambdatest.png" alt="LambdaTest" /></span><span class="chk-lbl">47. LambdaTest</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_localstack.png" alt="LocalStack" /></span><span class="chk-lbl">48. LocalStack</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_microsoft_365.png" alt="Microsoft 365" /></span><span class="chk-lbl">49. Microsoft 365</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_microsoft_azure.png" alt="Microsoft Azure" /></span><span class="chk-lbl">50. Microsoft Azure</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_microsoft_azure_for_ages_13_17.png" alt="Microsoft Azure (13-17)" /></span><span class="chk-lbl">51. Microsoft Azure (13-17)</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_microsoft_visual_studio_dev_essentials.png" alt="Microsoft Visual Studio Dev Essentials" /></span><span class="chk-lbl">52. Microsoft Visual Studio Dev Essentials</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_mongodb.png" alt="MongoDB" /></span><span class="chk-lbl">53. MongoDB</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_name_com.png" alt="Name.com" /></span><span class="chk-lbl">54. Name.com</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_namecheap.png" alt="Namecheap" /></span><span class="chk-lbl">55. Namecheap</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_new_relic.png" alt="New Relic" /></span><span class="chk-lbl">56. New Relic</span></li></ul><ul class='chk-list'><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_notion.png" alt="Notion" /></span><span class="chk-lbl">57. Notion</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_notion_template_collection.png" alt="Notion Template Collection" /></span><span class="chk-lbl">58. Notion Template Collection</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_octicons.png" alt="Octicons" /></span><span class="chk-lbl">59. Octicons</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_pageclip.png" alt="Pageclip" /></span><span class="chk-lbl">60. Pageclip</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_poeditor.png" alt="POEditor" /></span><span class="chk-lbl">61. POEditor</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_polypane.png" alt="Polypane" /></span><span class="chk-lbl">62. Polypane</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_pomodone.png" alt="PomoDone" /></span><span class="chk-lbl">63. PomoDone</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_popsql.png" alt="PopSQL" /></span><span class="chk-lbl">64. PopSQL</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_requestly.png" alt="Requestly" /></span><span class="chk-lbl">65. Requestly</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_scrimba.png" alt="Scrimba" /></span><span class="chk-lbl">66. Scrimba</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_sentry.png" alt="Sentry" /></span><span class="chk-lbl">67. Sentry</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_simpleanalytics.png" alt="SimpleAnalytics" /></span><span class="chk-lbl">68. SimpleAnalytics</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_sqlgate.png" alt="SQLGate" /></span><span class="chk-lbl">69. SQLGate</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_stripe.png" alt="Stripe" /></span><span class="chk-lbl">70. Stripe</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_symfonycasts.png" alt="SymfonyCasts" /></span><span class="chk-lbl">71. SymfonyCasts</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_termius.png" alt="Termius" /></span><span class="chk-lbl">72. Termius</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_testmail.png" alt="Testmail" /></span><span class="chk-lbl">73. Testmail</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_themeisle.png" alt="Themeisle" /></span><span class="chk-lbl">74. Themeisle</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_todiagram.png" alt="ToDiagram" /></span><span class="chk-lbl">75. ToDiagram</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_tower.png" alt="Tower" /></span><span class="chk-lbl">76. Tower</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_travis_ci.png" alt="Travis CI" /></span><span class="chk-lbl">77. Travis CI</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_vaadin.png" alt="Vaadin" /></span><span class="chk-lbl">78. Vaadin</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_visme.png" alt="Visme" /></span><span class="chk-lbl">79. Visme</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_visual_studio_code.png" alt="Visual Studio Code" /></span><span class="chk-lbl">80. Visual Studio Code</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_workingcopy.png" alt="WorkingCopy" /></span><span class="chk-lbl">81. WorkingCopy</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_xojo.png" alt="Xojo" /></span><span class="chk-lbl">82. Xojo</span></li><li><span class="chk">&#9744;</span><span class="chk-ic"><img src="../assets/logos/partner_zyte.png" alt="Zyte" /></span><span class="chk-lbl">83. Zyte</span></li></ul></div>
   </div>
 
-  <h3 class="sub" style="margin-top:4px;">Verified Official GitHub Education URLs (Clickable &amp; Print-Readable)</h3>
-  <table style="font-size:8.45pt; margin-bottom:0;">
+  <h3 class="sub" style="margin-top:3px;">Verified Official GitHub Education URLs (Clickable &amp; Print-Readable)</h3>
+  <table class="dense" style="font-size:8.25pt; margin-bottom:0;">
     <thead>
       <tr>
         <th style="width:32%;">Resource</th>

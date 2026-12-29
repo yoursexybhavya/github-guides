@@ -12,6 +12,36 @@ MIRROR_DIR = os.environ.get("PDF_MIRROR_DIR")
 COVER_IMG = "../assets/cover_workbench_white.png"
 LIFECYCLE_IMG = "../assets/pr_lifecycle_white.png"
 LADDER_IMG = "../assets/oss_ladder_white.png"
+CH1_ZONES_IMG = "../assets/ch1_four_zones_white.png"
+CH2_BRANCH_IMG = "../assets/ch2_branch_undo_white.png"
+CH4_MERGE_IMG = "../assets/ch4_merge_strategies_white.png"
+CH5_BISECT_IMG = "../assets/ch5_conflict_bisect_white.png"
+CH6_CI_IMG = "../assets/ch6_ci_release_white.png"
+
+
+def logo_path(name: str) -> str:
+    p = ASSETS / "logos" / name
+    if not p.exists():
+        raise FileNotFoundError(f"Missing logo asset: {p}")
+    return f"../assets/logos/{name}"
+
+
+def chip(logo_file: str, label: str = "", max_w: int = 44, h: int = 13) -> str:
+    label_html = f"<span>{label}</span>" if label else ""
+    return (
+        f'<span class="brand-pill">'
+        f'<img src="{logo_path(logo_file)}" alt="{label or logo_file}" style="height:{h}px; max-width:{max_w}px;" />'
+        f'{label_html}'
+        f'</span>'
+    )
+
+
+def inline_mark(logo_file: str, alt: str, h: int = 13, max_w: int = 34) -> str:
+    return (
+        f'<img class="inline-mark" src="{logo_path(logo_file)}" alt="{alt}" '
+        f'style="height:{h}px; max-width:{max_w}px;" />'
+    )
+
 
 HTML = f"""<!DOCTYPE html>
 <html lang="en">
@@ -274,6 +304,89 @@ HTML = f"""<!DOCTYPE html>
   li {{
     margin-bottom: 4px;
   }}
+
+  /* Ecosystem Brand Chips & Inline Icons */
+  .brand-strip {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 6px 0 8px 0;
+  }}
+  .brand-pill {{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border: 0.75px solid var(--code-border);
+    border-radius: 3px;
+    background: #FFFFFF;
+    font-size: 8.1pt;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }}
+  .brand-pill img {{
+    display: block;
+    width: auto;
+    object-fit: contain;
+  }}
+  .card-lite {{
+    border: 0.75px solid var(--code-border);
+    border-radius: 4px;
+    padding: 7px 10px;
+    background: #FFFFFF;
+  }}
+  .card-head {{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+    font-weight: 700;
+    font-size: 9.8pt;
+  }}
+  .card-head img {{
+    height: 16px;
+    width: auto;
+    max-width: 44px;
+    object-fit: contain;
+    display: block;
+  }}
+  .sec-row {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 7px 0 4px 0;
+    padding-bottom: 3px;
+    border-bottom: 0.75pt solid var(--rule);
+  }}
+  .sec-row h3.sec {{
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
+  }}
+  .sec-marks {{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }}
+  .inline-mark {{
+    display: inline-block;
+    width: auto;
+    vertical-align: middle;
+    object-fit: contain;
+  }}
+  table.compact th, table.compact td {{
+    padding: 3.5px 6px;
+    font-size: 8.9pt;
+    line-height: 1.35;
+  }}
+  pre.code-tight {{
+    padding: 6px 9px;
+    margin: 4px 0 6px 0;
+    font-size: 8.5pt;
+    line-height: 1.38;
+  }}
 </style>
 </head>
 <body>
@@ -291,8 +404,18 @@ HTML = f"""<!DOCTYPE html>
     A print-ready engineering guide covering everything from your first commit and pull request to resolving merge conflicts, automating CI/CD workflows, and contributing to production open-source software.
   </p>
 
-  <div class="illus" style="margin: 8px 0 14px 0;">
-    <img src="{COVER_IMG}" alt="Engineering workbench illustration" style="max-height: 118mm; width: auto;" />
+  <div class="brand-strip" style="margin: 2px 0 8px 0; gap: 5px;">
+    {chip("extra_git_brand.png", "Git", 16, 12)}
+    {chip("extra_icon_github.png", "GitHub", 16, 12)}
+    {chip("extra_github_cli.png", "GitHub CLI", 16, 12)}
+    {chip("extra_github_actions.png", "Actions", 16, 12)}
+    {chip("extra_icon_vscode.png", "VS Code", 16, 12)}
+    {chip("partner_github_desktop.png", "Desktop", 16, 12)}
+    {chip("partner_jetbrains.png", "", 54, 11)}
+  </div>
+
+  <div class="illus" style="margin: 4px 0 10px 0;">
+    <img src="{COVER_IMG}" alt="Engineering workbench illustration" style="max-height: 112mm; width: auto;" />
   </div>
 
   <div style="margin-top:auto; border-top:1.5px solid var(--ink); padding-top:10px;">
@@ -318,21 +441,32 @@ HTML = f"""<!DOCTYPE html>
   </div>
 
   <h2 class="ch-title">How Git and GitHub Work Together</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:8px;">
     Many beginners treat Git and GitHub as the same tool. Separating them in your head makes every command logical instead of memorization.
   </p>
 
-  <div class="cols-2" style="margin-bottom:6px;">
-    <div>
-      <p><strong>Git</strong> is a local version-control engine running directly on your computer. It tracks line-by-line snapshots of your project offline and lets you switch timelines (branches) in milliseconds.</p>
+  <div class="cols-2" style="margin-bottom:6px; gap:12px;">
+    <div class="card-lite">
+      <div class="card-head">
+        {inline_mark("extra_git_brand.png", "Git", 16, 18)}
+        <span>Git (Local Engine)</span>
+      </div>
+      <p style="margin:0; font-size:9.3pt; line-height:1.42;">A local version-control engine running directly on your computer. It tracks line-by-line snapshots offline and switches timelines (branches) in milliseconds.</p>
     </div>
-    <div>
-      <p><strong>GitHub</strong> is a cloud hosting and collaboration layer built around Git. It stores remote copies of repositories and adds Issues, Forks, Pull Requests, Code Reviews, and automated CI checks.</p>
+    <div class="card-lite">
+      <div class="card-head">
+        {inline_mark("extra_icon_github.png", "GitHub", 16, 18)}
+        <span>GitHub (Cloud Platform)</span>
+      </div>
+      <p style="margin:0; font-size:9.3pt; line-height:1.42;">A cloud collaboration layer built around Git. Stores remote repositories and adds Issues, Forks, Pull Requests, Code Reviews, and CI checks.</p>
     </div>
   </div>
 
-  <h3 class="sec">The Four Zones Every Change Travels Through</h3>
-  <table>
+  <h3 class="sec" style="margin-top:6px;">The Four Zones Every Change Travels Through</h3>
+  <div class="illus" style="margin:2px 0 5px 0;">
+    <img src="{CH1_ZONES_IMG}" alt="Four Zones Git Data Flow Diagram" style="max-height:38mm; width:auto;" />
+  </div>
+  <table class="compact">
     <thead>
       <tr>
         <th style="width:22%;">Zone</th>
@@ -364,8 +498,8 @@ HTML = f"""<!DOCTYPE html>
     </tbody>
   </table>
 
-  <h3 class="sec">Anatomy of a Professional Repository</h3>
-  <table>
+  <h3 class="sec" style="margin-top:6px;">Anatomy of a Professional Repository</h3>
+  <table class="compact">
     <thead>
       <tr>
         <th style="width:24%;">File / Folder</th>
@@ -396,8 +530,15 @@ HTML = f"""<!DOCTYPE html>
     </tbody>
   </table>
 
-  <h3 class="sec">Clean One-Time Machine Setup</h3>
-  <pre class="code"><span class="c-cm"># Set your commit author identity (must match your GitHub account email)</span>
+  <div class="sec-row">
+    <h3 class="sec">Clean One-Time Machine Setup</h3>
+    <span class="sec-marks">
+      {inline_mark("extra_git_brand.png", "Git", 13, 18)}
+      {inline_mark("extra_github_cli.png", "GitHub CLI", 13, 18)}
+      {inline_mark("extra_icon_vscode.png", "VS Code", 13, 18)}
+    </span>
+  </div>
+  <pre class="code code-tight"><span class="c-cm"># Set your commit author identity (must match your GitHub account email)</span>
 <span class="c-cmd">git config</span> <span class="c-arg">--global user.name</span> "Your Full Name"
 <span class="c-cmd">git config</span> <span class="c-arg">--global user.email</span> "you@example.com"
 <span class="c-cmd">git config</span> <span class="c-arg">--global init.defaultBranch</span> main
@@ -418,101 +559,117 @@ HTML = f"""<!DOCTYPE html>
     <span>Foundations</span>
   </div>
 
-  <h2 class="ch-title">Branches, Clean Commits &amp; Undoing Mistakes Safely</h2>
-  <p class="lead">
+  <h2 class="ch-title" style="margin-bottom:4px;">Branches, Clean Commits &amp; Undoing Mistakes Safely</h2>
+  <p class="lead" style="margin-bottom:5px; font-size:10.3pt; line-height:1.42;">
     Standard engineering practice: <strong>keep <code>main</code> deployable and isolate every change on a dedicated branch.</strong> If an experiment breaks, deleting a branch leaves <code>main</code> untouched.
   </p>
 
-  <h3 class="sec">Starting a Repo &amp; Working on Feature Branches</h3>
-  <pre class="code"><span class="c-cm"># Option A: Start a brand-new local project and publish it</span>
+  <div class="illus" style="margin:1px 0 4px 0;">
+    <img src="{CH2_BRANCH_IMG}" alt="Git branching, stash drawer, and safe undo mechanisms" style="max-height:36mm; width:auto;" />
+  </div>
+
+  <div class="sec-row" style="margin:4px 0 3px 0;">
+    <h3 class="sec">Starting a Repo &amp; Working on Feature Branches</h3>
+    <span class="sec-marks">
+      {inline_mark("extra_git_brand.png", "Git", 13, 18)}
+      {inline_mark("extra_github_cli.png", "GitHub CLI", 13, 18)}
+    </span>
+  </div>
+  <pre class="code code-tight" style="margin-bottom:4px; line-height:1.34;"><span class="c-cm"># Option A: Start a brand-new local project and publish it</span>
 <span class="c-cmd">git init</span>
 <span class="c-cmd">gh repo create</span> my-project <span class="c-arg">--public --source=. --push</span>
 
 <span class="c-cm"># Option B: Clone an existing repo and create an isolated work branch</span>
-<span class="c-cmd">git clone</span> https://github.com/owner/project.git
-<span class="c-cmd">cd</span> project
+<span class="c-cmd">git clone</span> https://github.com/owner/project.git &amp;&amp; <span class="c-cmd">cd</span> project
 <span class="c-cmd">git switch -c</span> feat/user-search     <span class="c-cm"># Modern replacement for git checkout -b</span></pre>
 
-  <h3 class="sec">Writing Meaningful Commits (Conventional Commits)</h3>
-  <p>
-    Before committing, inspect your changes with <code>git status</code> and <code>git diff</code>. Stage selectively (<code>git add -p</code> lets you review every hunk interactively) and write short imperative messages starting with a clear prefix:
+  <h3 class="sec" style="margin:5px 0 3px 0;">Writing Meaningful Commits (Conventional Commits)</h3>
+  <p style="font-size:9.2pt; margin-bottom:4px; line-height:1.38;">
+    Before committing, inspect edits with <code>git status</code> and <code>git diff</code>. Stage selectively (<code>git add -p</code>) and start commit subjects with an explicit type prefix:
   </p>
-  <table>
+  <table class="compact" style="margin-bottom:5px;">
     <thead>
       <tr>
-        <th style="width:16%;">Prefix</th>
-        <th style="width:34%;">When to Use</th>
-        <th style="width:50%;">Example Commit Message</th>
+        <th style="width:15%; padding:2.5px 6px;">Prefix</th>
+        <th style="width:33%; padding:2.5px 6px;">When to Use</th>
+        <th style="width:52%; padding:2.5px 6px;">Example Commit Message</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><code>feat:</code></td>
-        <td>Adding a new user-facing capability</td>
-        <td><code>feat(auth): add password reset email endpoint</code></td>
+        <td style="padding:2.5px 6px;"><code>feat:</code></td>
+        <td style="padding:2.5px 6px;">Adding a new user-facing capability</td>
+        <td style="padding:2.5px 6px;"><code>feat(auth): add password reset email endpoint</code></td>
       </tr>
       <tr>
-        <td><code>fix:</code></td>
-        <td>Fixing a bug or edge case</td>
-        <td><code>fix(navbar): prevent dropdown overlap on mobile</code></td>
+        <td style="padding:2.5px 6px;"><code>fix:</code></td>
+        <td style="padding:2.5px 6px;">Fixing a bug or edge case</td>
+        <td style="padding:2.5px 6px;"><code>fix(navbar): prevent dropdown overlap on mobile</code></td>
       </tr>
       <tr>
-        <td><code>docs:</code></td>
-        <td>README, guides, or inline docstrings</td>
-        <td><code>docs: clarify local Docker setup in README</code></td>
+        <td style="padding:2.5px 6px;"><code>docs:</code></td>
+        <td style="padding:2.5px 6px;">README, guides, or inline docstrings</td>
+        <td style="padding:2.5px 6px;"><code>docs: clarify local Docker setup in README</code></td>
       </tr>
       <tr>
-        <td><code>test:</code></td>
-        <td>Adding or updating automated tests</td>
-        <td><code>test(parser): cover empty CSV input case</code></td>
+        <td style="padding:2.5px 6px;"><code>test:</code></td>
+        <td style="padding:2.5px 6px;">Adding or updating automated tests</td>
+        <td style="padding:2.5px 6px;"><code>test(parser): cover empty CSV input case</code></td>
       </tr>
       <tr>
-        <td><code>refactor:</code></td>
-        <td>Restructuring code without changing behavior</td>
-        <td><code>refactor(api): extract shared retry helper</code></td>
+        <td style="padding:2.5px 6px;"><code>refactor:</code></td>
+        <td style="padding:2.5px 6px;">Restructuring code without behavior changes</td>
+        <td style="padding:2.5px 6px;"><code>refactor(api): extract shared retry helper</code></td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sec">Safe Undo Reference (Recover Commits and Edits)</h3>
-  <table>
+  <div class="sec-row" style="margin:4px 0 3px 0;">
+    <h3 class="sec">Safe Undo Reference (Recover Commits and Edits)</h3>
+    <span class="sec-marks">
+      {inline_mark("extra_git_brand.png", "Git", 13, 18)}
+      {inline_mark("partner_gitlens.png", "GitLens", 12, 42)}
+      {inline_mark("partner_github_desktop.png", "GitHub Desktop", 13, 18)}
+    </span>
+  </div>
+  <table class="compact" style="margin-bottom:4px;">
     <thead>
       <tr>
-        <th style="width:30%;">Situation</th>
-        <th style="width:35%;">Command</th>
-        <th style="width:35%;">What It Does</th>
+        <th style="width:30%; padding:2.5px 6px;">Situation</th>
+        <th style="width:35%; padding:2.5px 6px;">Command</th>
+        <th style="width:35%; padding:2.5px 6px;">What It Does</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Edited file by mistake (not staged)</td>
-        <td><code>git restore file.js</code></td>
-        <td>Reverts file to last committed version.</td>
+        <td style="padding:2.5px 6px;">Edited file by mistake (not staged)</td>
+        <td style="padding:2.5px 6px;"><code>git restore file.js</code></td>
+        <td style="padding:2.5px 6px;">Reverts file to last committed version.</td>
       </tr>
       <tr>
-        <td>Staged a file you didn't want yet</td>
-        <td><code>git restore --staged file.js</code></td>
-        <td>Unstages file while keeping your edits.</td>
+        <td style="padding:2.5px 6px;">Staged a file you didn't want yet</td>
+        <td style="padding:2.5px 6px;"><code>git restore --staged file.js</code></td>
+        <td style="padding:2.5px 6px;">Unstages file while keeping your edits.</td>
       </tr>
       <tr>
-        <td>Forgot a file or typo in last commit</td>
-        <td><code>git commit --amend</code></td>
-        <td>Updates the most recent local commit cleanly.</td>
+        <td style="padding:2.5px 6px;">Forgot a file or typo in last commit</td>
+        <td style="padding:2.5px 6px;"><code>git commit --amend</code></td>
+        <td style="padding:2.5px 6px;">Updates the most recent local commit cleanly.</td>
       </tr>
       <tr>
-        <td>Undo last commit, keep edits in editor</td>
-        <td><code>git reset --soft HEAD~1</code></td>
-        <td>Moves branch pointer back 1 commit safely.</td>
+        <td style="padding:2.5px 6px;">Undo last commit, keep edits in editor</td>
+        <td style="padding:2.5px 6px;"><code>git reset --soft HEAD~1</code></td>
+        <td style="padding:2.5px 6px;">Moves branch pointer back 1 commit safely.</td>
       </tr>
       <tr>
-        <td>Need to switch branches mid-work</td>
-        <td><code>git stash push -m "wip"</code></td>
-        <td>Shelves dirty edits; restore with <code>git stash pop</code>.</td>
+        <td style="padding:2.5px 6px;">Need to switch branches mid-work</td>
+        <td style="padding:2.5px 6px;"><code>git stash push -m "wip"</code></td>
+        <td style="padding:2.5px 6px;">Shelves dirty edits; restore via <code>git stash pop</code>.</td>
       </tr>
       <tr>
-        <td>Accidentally deleted or reset a commit</td>
-        <td><code>git reflog</code></td>
-        <td>Shows 30+ days of local branch moves to recover SHAs.</td>
+        <td style="padding:2.5px 6px;">Accidentally deleted or reset a commit</td>
+        <td style="padding:2.5px 6px;"><code>git reflog</code></td>
+        <td style="padding:2.5px 6px;">Shows 30+ days of local moves to recover SHAs.</td>
       </tr>
     </tbody>
   </table>
@@ -547,7 +704,14 @@ HTML = f"""<!DOCTYPE html>
     <div><strong style="color:var(--green);">5. Merged</strong><br/>CI passes, reviewer approves, lands in <code>main</code>.</div>
   </div>
 
-  <h3 class="sec">Step-by-Step Terminal Workflow</h3>
+  <div class="sec-row">
+    <h3 class="sec">Step-by-Step Terminal Workflow</h3>
+    <span class="sec-marks">
+      {inline_mark("extra_git_brand.png", "Git", 13, 18)}
+      {inline_mark("extra_github_cli.png", "GitHub CLI", 13, 18)}
+      {inline_mark("partner_github.png", "GitHub", 12, 40)}
+    </span>
+  </div>
   <pre class="code"><span class="c-cm"># 1. Fork the upstream repository and clone your fork locally in one step</span>
 <span class="c-cmd">gh repo fork</span> owner/repo <span class="c-arg">--clone</span>
 <span class="c-cmd">cd</span> repo
@@ -587,13 +751,13 @@ HTML = f"""<!DOCTYPE html>
   </div>
 
   <h2 class="ch-title">How Maintainers Review Pull Requests (And How to Get Merged)</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:8px;">
     Maintainers review dozens of PRs a week in limited spare time. The PRs that get merged quickly share four traits: narrow scope, linked context, passing checks, and clear proof of verification.
   </p>
 
-  <div class="cols-2" style="margin-bottom:6px;">
+  <div class="cols-2" style="margin-bottom:4px; font-size:9.3pt; line-height:1.4;">
     <div>
-      <h3 class="sec" style="margin-top:4px;">What Earns Fast Approvals</h3>
+      <h3 class="sec" style="margin-top:2px;">What Earns Fast Approvals</h3>
       <ul>
         <li><strong>One issue per PR:</strong> Keep the diff small and directly tied to the ticket.</li>
         <li><strong>Auto-link issues:</strong> Writing <code>Fixes #42</code> or <code>Closes #42</code> closes the issue automatically upon merge.</li>
@@ -602,7 +766,7 @@ HTML = f"""<!DOCTYPE html>
       </ul>
     </div>
     <div>
-      <h3 class="sec" style="margin-top:4px;">Common Mistakes to Avoid</h3>
+      <h3 class="sec" style="margin-top:2px;">Common Mistakes to Avoid</h3>
       <ul>
         <li><strong>Noisy auto-formatting:</strong> Reformatting 20 untouched files hides your real 5-line bugfix.</li>
         <li><strong>Unverified AI dumps:</strong> Submitting code you haven't run or cannot explain in review.</li>
@@ -612,8 +776,11 @@ HTML = f"""<!DOCTYPE html>
     </div>
   </div>
 
-  <h3 class="sec">Template: A Merge-Ready Pull Request Description</h3>
-  <pre class="code"><span class="c-kw">## Summary</span>
+  <div class="sec-row" style="margin-top:5px;">
+    <h3 class="sec">Template: A Merge-Ready Pull Request Description</h3>
+    <span class="sec-marks">{inline_mark("partner_github.png", "GitHub PR Template", 12, 42)}</span>
+  </div>
+  <pre class="code code-tight"><span class="c-kw">## Summary</span>
 Fixes #42. Prevents a crash when submitting an empty query in the search bar.
 
 <span class="c-kw">## Changes Made</span>
@@ -624,8 +791,11 @@ Fixes #42. Prevents a crash when submitting an empty query in the search bar.
 - Ran `npm test` (38/38 passing) and `npm run lint` locally.
 - Manually tested empty search submission in Chrome; attached screenshot below.</pre>
 
-  <h3 class="sec">Understanding GitHub's Three Merge Strategies</h3>
-  <table>
+  <h3 class="sec" style="margin-top:5px;">Understanding GitHub's Three Merge Strategies</h3>
+  <div class="illus" style="margin:2px 0 5px 0;">
+    <img src="{CH4_MERGE_IMG}" alt="Merge Commit vs Squash and Merge vs Rebase and Merge" style="max-height:39mm; width:auto;" />
+  </div>
+  <table class="compact">
     <thead>
       <tr>
         <th style="width:22%;">Merge Method</th>
@@ -652,7 +822,7 @@ Fixes #42. Prevents a crash when submitting an empty query in the search bar.
     </tbody>
   </table>
 
-  <div class="note">
+  <div class="note" style="padding:6px 10px; margin:5px 0; font-size:9.1pt;">
     <strong>Handling "Changes Requested":</strong> Review feedback indicates a maintainer intends to merge the PR after revisions. Address each note locally, commit and push to the <em>same branch</em>, reply briefly on each thread, and click <em>Re-request review</em>.
   </div>
 
@@ -670,35 +840,42 @@ Fixes #42. Prevents a crash when submitting an empty query in the search bar.
   </div>
 
   <h2 class="ch-title">Resolving Merge Conflicts &amp; History Inspection Tools</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:6px;">
     Once you collaborate with multiple engineers, two PRs will inevitably edit the same lines of code. Knowing how to resolve conflicts, clean commit history, and trace regressions prepares you for production repositories.
   </p>
 
-  <h3 class="sec">1. Resolving Merge Conflicts</h3>
-  <p>When another PR merges to <code>main</code> first and touches your file, Git pauses and inserts clear markers showing both versions:</p>
-  <pre class="code"><span class="c-cmd">git fetch</span> upstream
-<span class="c-cmd">git merge</span> upstream/main    <span class="c-cm"># or: git rebase upstream/main</span>
+  <div class="illus" style="margin:2px 0 5px 0;">
+    <img src="{CH5_BISECT_IMG}" alt="Three-way conflict resolution and binary search git bisect" style="max-height:42mm; width:auto;" />
+  </div>
 
-<span class="c-cm"># Inside the conflicted file, edit the block to keep the correct final code and delete markers:</span>
+  <div class="sec-row">
+    <h3 class="sec">1. Resolving Merge Conflicts</h3>
+    <span class="sec-marks">
+      {inline_mark("extra_git_brand.png", "Git", 13, 18)}
+      {inline_mark("extra_icon_vscode.png", "VS Code Merge Editor", 13, 18)}
+      {inline_mark("partner_gitkraken.png", "GitKraken", 11, 52)}
+    </span>
+  </div>
+  <p style="font-size:9.3pt; margin-bottom:4px;">When another PR merges to <code>main</code> first and touches your file, Git pauses and inserts clear markers showing both versions:</p>
+  <pre class="code code-tight"><span class="c-cmd">git fetch</span> upstream &amp;&amp; <span class="c-cmd">git merge</span> upstream/main   <span class="c-cm"># or: git rebase upstream/main</span>
+
+<span class="c-cm"># Edit the conflicted block to keep the intended code and remove marker lines:</span>
 &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Your branch)
 const timeoutMs = 5000;
 =======
 const timeoutMs = 8000;
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; upstream/main (Latest main)
 
-<span class="c-cm"># Save the resolved file, run tests, then complete the merge:</span>
-<span class="c-cmd">git add</span> src/config.ts
-<span class="c-cmd">git commit</span>                 <span class="c-cm"># (or: git rebase --continue if rebasing)</span>
+<span class="c-cmd">git add</span> src/config.ts &amp;&amp; <span class="c-cmd">git commit</span>             <span class="c-cm"># (or: git rebase --continue)</span>
 <span class="c-cmd">git push</span> origin fix/handle-empty-search</pre>
 
-  <h3 class="sec">2. Squashing Messy Commits with Interactive Rebase</h3>
-  <p>If your branch has five noisy commits (<code>wip</code>, <code>fix typo</code>, <code>oops</code>), polish them into one crisp commit before asking for review:</p>
-  <pre class="code"><span class="c-cmd">git rebase -i</span> HEAD~3       <span class="c-cm"># Editor opens: keep "pick" on line 1, change lines 2-3 to "squash"</span>
-<span class="c-cm"># Safer than --force: aborts if teammates pushed new commits to the branch</span>
-<span class="c-cmd">git push</span> <span class="c-arg">--force-with-lease</span> origin my-branch</pre>
+  <h3 class="sec" style="margin-top:5px;">2. Squashing Messy Commits with Interactive Rebase</h3>
+  <p style="font-size:9.3pt; margin-bottom:3px;">If your branch has noisy commits (<code>wip</code>, <code>fix typo</code>), polish them into one clean commit before asking for review:</p>
+  <pre class="code code-tight"><span class="c-cmd">git rebase -i</span> HEAD~3       <span class="c-cm"># Keep "pick" on line 1, change lines 2-3 to "squash"</span>
+<span class="c-cmd">git push</span> <span class="c-arg">--force-with-lease</span> origin my-branch   <span class="c-cm"># Aborts safely if branch updated</span></pre>
 
-  <h3 class="sec">3. History Inspection &amp; Debugging Commands</h3>
-  <table>
+  <h3 class="sec" style="margin-top:5px;">3. History Inspection &amp; Debugging Commands</h3>
+  <table class="compact">
     <thead>
       <tr>
         <th style="width:28%;">Command</th>
@@ -725,7 +902,7 @@ const timeoutMs = 8000;
     </tbody>
   </table>
 
-  <div class="note-neutral">
+  <div class="note-neutral" style="padding:6px 10px; margin:5px 0; font-size:9.1pt;">
     <strong>Rule of Thumb for Rewriting History:</strong> Never run <code>rebase</code> or <code>reset</code> on shared branches like <code>main</code> that teammates pull from. Rewrite history only on your own private feature branch before it is merged.
   </div>
 
@@ -743,15 +920,26 @@ const timeoutMs = 8000;
   </div>
 
   <h2 class="ch-title">Automating Quality with GitHub Actions, Governance &amp; Releases</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:6px;">
     Modern engineering teams use GitHub not just for storage, but as an automated quality gatekeeper. Every Pull Request runs tests, security scanners, and style checks before a human ever reads line one.
   </p>
 
-  <h3 class="sec">Your First GitHub Actions Workflow (<code>.github/workflows/ci.yml</code>)</h3>
-  <p>Drop a YAML file inside <code>.github/workflows/</code> and GitHub automatically spins up clean cloud runners on every push and Pull Request:</p>
-  <pre class="code"><span class="c-kw">name:</span> CI
-<span class="c-kw">on:</span> [push, pull_request]
+  <div class="illus" style="margin:2px 0 5px 0;">
+    <img src="{CH6_CI_IMG}" alt="GitHub Actions parallel CI runners, branch protection gate, and v1.2.0 release" style="max-height:43mm; width:auto;" />
+  </div>
 
+  <div class="sec-row">
+    <h3 class="sec">Your First GitHub Actions Workflow (<code>.github/workflows/ci.yml</code>)</h3>
+    <span class="sec-marks">
+      {inline_mark("extra_github_actions.png", "GitHub Actions", 15, 18)}
+      {inline_mark("extra_nodejs_org.png", "Node.js", 14, 18)}
+      {inline_mark("extra_python_org.png", "Python", 14, 18)}
+      {inline_mark("partner_codecov.png", "Codecov", 11, 44)}
+    </span>
+  </div>
+  <p style="font-size:9.3pt; margin-bottom:4px;">Drop a YAML file inside <code>.github/workflows/</code> and GitHub automatically spins up clean cloud runners on every push and Pull Request:</p>
+  <pre class="code code-tight"><span class="c-kw">name:</span> CI
+<span class="c-kw">on:</span> [push, pull_request]
 <span class="c-kw">jobs:</span>
   <span class="c-kw">test:</span>
     <span class="c-kw">runs-on:</span> ubuntu-latest
@@ -759,11 +947,17 @@ const timeoutMs = 8000;
       - <span class="c-kw">uses:</span> actions/checkout@v4
       - <span class="c-kw">uses:</span> actions/setup-node@v4
         <span class="c-kw">with:</span> {{ node-version: 22, cache: 'npm' }}
-      - <span class="c-kw">run:</span> npm ci
-      - <span class="c-kw">run:</span> npm run lint &amp;&amp; npm test</pre>
+      - <span class="c-kw">run:</span> npm ci &amp;&amp; npm run lint &amp;&amp; npm test</pre>
 
-  <h3 class="sec">Production Repository Controls &amp; Governance</h3>
-  <table>
+  <div class="sec-row">
+    <h3 class="sec">Production Repository Controls &amp; Governance</h3>
+    <span class="sec-marks">
+      {inline_mark("partner_github.png", "GitHub", 11, 38)}
+      {inline_mark("partner_sentry.png", "Sentry", 11, 42)}
+      {inline_mark("partner_travis_ci.png", "Travis CI", 12, 42)}
+    </span>
+  </div>
+  <table class="compact">
     <thead>
       <tr>
         <th style="width:26%;">Feature</th>
@@ -790,9 +984,15 @@ const timeoutMs = 8000;
     </tbody>
   </table>
 
-  <h3 class="sec">Semantic Versioning (SemVer) &amp; Publishing Releases</h3>
-  <p>Releases freeze a specific commit with a version tag (<code>MAJOR.MINOR.PATCH</code>, e.g., <code>v2.4.1</code>) and attach compiled binaries or release notes:</p>
-  <pre class="code"><span class="c-cm"># MAJOR (breaking change) . MINOR (backward-compatible feature) . PATCH (bugfix)</span>
+  <div class="sec-row">
+    <h3 class="sec">Semantic Versioning (SemVer) &amp; Publishing Releases</h3>
+    <span class="sec-marks">
+      {inline_mark("extra_git_brand.png", "Git Tags", 13, 18)}
+      {inline_mark("extra_github_cli.png", "gh CLI Releases", 13, 18)}
+    </span>
+  </div>
+  <p style="font-size:9.3pt; margin-bottom:4px;">Releases freeze a specific commit with a version tag (<code>MAJOR.MINOR.PATCH</code>, e.g., <code>v2.4.1</code>) and attach compiled binaries or release notes:</p>
+  <pre class="code code-tight"><span class="c-cm"># MAJOR (breaking change) . MINOR (backward-compatible feature) . PATCH (bugfix)</span>
 <span class="c-cmd">git tag -a</span> v1.2.0 <span class="c-arg">-m</span> "Release v1.2.0: add dark mode export"
 <span class="c-cmd">git push</span> origin v1.2.0
 <span class="c-cmd">gh release create</span> v1.2.0 <span class="c-arg">--generate-notes</span>    <span class="c-cm"># Generates changelog from merged PRs</span></pre>
@@ -815,16 +1015,25 @@ const timeoutMs = 8000;
     The primary barrier for first-time contributors is rarely writing code; it is picking an active project whose maintainers review and merge external PRs.
   </p>
 
-  <div class="cols-2" style="align-items:center; margin-bottom:8px;">
+  <div class="cols-2" style="align-items:center; margin-bottom:6px;">
     <div class="illus" style="margin:0;">
-      <img src="{LADDER_IMG}" alt="Four-tier open source progression ladder" style="max-height:80mm; width:auto;" />
+      <img src="{LADDER_IMG}" alt="Four-tier open source progression ladder" style="max-height:72mm; width:auto;" />
     </div>
-    <div style="font-size:9.6pt;">
+    <div style="font-size:9.4pt;">
       <p><strong>Stage 1: Documentation &amp; Reproduction:</strong> Fix unclear setup instructions, clarify edge cases, or add missing tests while learning the codebase.</p>
       <p><strong>Stage 2: Scoped Bugfixes:</strong> Tackle labeled <code>good first issue</code> bugs with clean unit tests.</p>
       <p><strong>Stage 3: Feature PRs:</strong> Implement requested enhancements after aligning on design in the issue thread.</p>
       <p style="margin-bottom:0;"><strong>Stage 4: Ecosystem &amp; Maintainership:</strong> Help triage issues, review peer PRs, and apply to programs such as <strong>GSoC</strong>, <strong>MLH Fellowship</strong>, or maintainer teams.</p>
     </div>
+  </div>
+
+  <div class="brand-strip" style="margin: 2px 0 6px 0;">
+    {chip("extra_gsoc_sun.png", "Google Summer of Code", 18, 14)}
+    {chip("extra_mlh_org.png", "Fellowship", 34, 13)}
+    {chip("extra_opensource_org.png", "Open Source Initiative", 18, 13)}
+    {chip("extra_github_community_exchange.png", "GitHub Community Exchange", 18, 13)}
+    {chip("extra_python_org.png", "Python", 18, 13)}
+    {chip("extra_nodejs_org.png", "Node.js", 18, 13)}
   </div>
 
   <h3 class="sec">The 60-Second Repo Health Checklist (Before Writing Any Code)</h3>
@@ -855,7 +1064,13 @@ const timeoutMs = 8000;
     </tbody>
   </table>
 
-  <h3 class="sec">Search Queries on GitHub.com &amp; <code>gh</code> CLI</h3>
+  <div class="sec-row">
+    <h3 class="sec">Search Queries on GitHub.com &amp; <code>gh</code> CLI</h3>
+    <span class="sec-marks">
+      {inline_mark("extra_github_cli.png", "GitHub CLI", 13, 18)}
+      {inline_mark("partner_github.png", "GitHub Search", 11, 38)}
+    </span>
+  </div>
   <pre class="code"><span class="c-cm"># Paste into github.com/search to find active beginner issues in your language:</span>
 is:issue is:open label:"good first issue" language:TypeScript pushed:&gt;2026-01-01 no:assignee
 
@@ -880,9 +1095,18 @@ is:issue is:open label:"good first issue" language:TypeScript pushed:&gt;2026-01
   </div>
 
   <h2 class="ch-title">Complete Git &amp; GitHub CLI (<code>gh</code>) Quick Reference</h2>
-  <p class="lead">
+  <p class="lead" style="margin-bottom:6px;">
     Print this final sheet and keep it next to your keyboard. Every essential command from your first clone to advanced debugging lives on one page.
   </p>
+
+  <div class="brand-strip" style="margin: 0 0 8px 0;">
+    {chip("extra_git_brand.png", "Git Engine", 18, 13)}
+    {chip("extra_github_cli.png", "GitHub CLI (gh)", 18, 13)}
+    {chip("extra_icon_github.png", "GitHub", 18, 13)}
+    {chip("extra_github_actions.png", "GitHub Actions", 18, 13)}
+    {chip("extra_icon_vscode.png", "VS Code", 18, 13)}
+    {chip("partner_github_desktop.png", "GitHub Desktop", 18, 13)}
+  </div>
 
   <div class="cols-2" style="gap:14px;">
     <div>
@@ -947,6 +1171,15 @@ is:issue is:open label:"good first issue" language:TypeScript pushed:&gt;2026-01
 </body>
 </html>
 """
+
+if "<svg" in HTML.lower():
+    raise RuntimeError("Forbidden <svg tag detected in HTML output")
+
+import re
+_clean_scan = HTML.replace("<!DOCTYPE html>", "").replace("!important", "")
+AI_SLOP_RE = re.compile(r"(\u2014|!|\b(?:mastering|unlock|seamless|elevate|superpower|delve|game[- ]changer)\b)", re.I)
+slop_hits = AI_SLOP_RE.findall(_clean_scan)
+print("AI-slop hits:", sorted(set(slop_hits)))
 
 HTML_OUT.write_text(HTML, encoding="utf-8")
 PDF_OUT.parent.mkdir(parents=True, exist_ok=True)

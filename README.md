@@ -6,15 +6,15 @@ Print-ready A4 PDF guides covering local Git, collaborative GitHub workflows, pr
 
 | Guide | Pages | Topics Covered | Read Online | Download PDF |
 | --- | --- | --- | --- | --- |
-| **Git & GitHub Field Guide** | 9 | Local Git zones, branching, Conventional Commits, undo commands, Fork-to-PR lifecycle, code reviews, merge strategies, rebase/bisect, GitHub Actions CI, branch protection, SemVer releases, and `gh` CLI cheat sheet. | [View](https://github.com/yoursexybhavya/github-guides/blob/main/guides/Ultimate_GitHub_Guide.pdf) | [Raw PDF](https://github.com/yoursexybhavya/github-guides/raw/main/guides/Ultimate_GitHub_Guide.pdf) |
-| **GitHub Achievements & Profile Badges** | 8 | Profile sidebar achievements vs. bio highlights, privacy & private-repo controls, skin-tone preferences, visual tier galleries for all 4 multi-tier badges, single-tier badges, retired and unreleased badges, CLI progress checks, and troubleshooting. | [View](https://github.com/yoursexybhavya/github-guides/blob/main/guides/GitHub_Achievements_Guide.pdf) | [Raw PDF](https://github.com/yoursexybhavya/github-guides/raw/main/guides/GitHub_Achievements_Guide.pdf) |
-| **GitHub Student Benefits & Developer Pack** | 8 | Core account upgrades (GitHub Pro, Copilot Student, 180h Codespaces, 3,000m Actions), verification steps & rejection fixes, all 83 live partner offers from `education.github.com/pack`, GitHub Foundations vouchers, Campus Experts, and a printable checklist. | [View](https://github.com/yoursexybhavya/github-guides/blob/main/guides/GitHub_Student_Benefits_Guide.pdf) | [Raw PDF](https://github.com/yoursexybhavya/github-guides/raw/main/guides/GitHub_Student_Benefits_Guide.pdf) |
+| **Git & GitHub Field Guide** | 9 | Local Git zones diagram, branching & safe-undo diagram, Conventional Commits, Fork-to-PR pipeline, merge strategy visuals, conflict & bisect diagram, GitHub Actions CI/CD schematic, ecosystem & OSS program marks, and `gh` CLI cheat sheet. | [View](https://github.com/yoursexybhavya/github-guides/blob/main/guides/Ultimate_GitHub_Guide.pdf) | [Raw PDF](https://github.com/yoursexybhavya/github-guides/raw/main/guides/Ultimate_GitHub_Guide.pdf) |
+| **GitHub Achievements & Profile Badges** | 8 | Profile sidebar achievements vs. bio highlights schematic, privacy & private-repo controls, skin-tone preferences, visual tier galleries for all 4 multi-tier badges, single-tier badges, retired and unreleased icons, highlight program logos, CLI progress checks, and troubleshooting. | [View](https://github.com/yoursexybhavya/github-guides/blob/main/guides/GitHub_Achievements_Guide.pdf) | [Raw PDF](https://github.com/yoursexybhavya/github-guides/raw/main/guides/GitHub_Achievements_Guide.pdf) |
+| **GitHub Student Benefits & Developer Pack** | 8 | Featured partner logo wall, core account upgrades (GitHub Pro, Copilot Student, 180h Codespaces, 3,000m Actions), verification steps & rejection fixes, all 83 live partner offers with embedded company logos from `education.github.com/pack`, 3-stage activation roadmap diagram, Campus Experts, and an 83-logo printable checklist. | [View](https://github.com/yoursexybhavya/github-guides/blob/main/guides/GitHub_Student_Benefits_Guide.pdf) | [Raw PDF](https://github.com/yoursexybhavya/github-guides/raw/main/guides/GitHub_Student_Benefits_Guide.pdf) |
 
 ## Repository Layout
 
 - `guides/`: Final print-ready A4 PDFs built with headless Chromium.
 - `src/`: Self-contained Python HTML builders, generated HTML sources, and `whiten_bg.swift` background normalization utility.
-- `assets/`: Whitened PNG technical illustrations and `assets/badges/` PNG medallions.
+- `assets/`: 13 whitened PNG technical illustrations, 23 `assets/badges/` PNG medallions, and 104 normalized official partner & toolchain PNG logos in `assets/logos/`.
 
 ## Pre-Push OSS Contributor Checklist
 
